@@ -2,9 +2,11 @@
 
 Kompletny, przygotowany setup Hyprlanda w stylu referencji: płaskie ciemne tło,
 zero zaokrągleń i przerw między oknami, cienkie ramki, minimalny pasek z
-rzymskimi workspace'ami, fish z powitaniem i smokiem z ASCII.
+rzymskimi workspace'ami, fish z powitaniem i geometrycznym dinozaurem ASCII.
 
 ![Podgląd](docs/preview.png)
+
+![Powitanie](docs/greeting.png)
 
 Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/power-menu.png)
 
@@ -57,7 +59,7 @@ z `assets/fonts/`, a jeśli ich nie ma, pobiera oficjalne wydanie Nerd Fonts.
                          hypridle.conf, wallpaper.png, scripts/
 ~/.config/waybar/        config.jsonc, style.css, scripts/
 ~/.config/kitty/         kitty.conf
-~/.config/fish/          config.fish, functions/, greeting.py, dragon.txt
+~/.config/fish/          config.fish, functions/, greeting.py, dinosaur.txt
 ~/.config/dunst/         dunstrc
 ~/.config/wofi/          config, style.css (wybór schowka)
 ~/.config/swayosd/       config.toml, style.css (OSD)
@@ -103,7 +105,7 @@ KDE zostaje nietknięte — możesz w każdej chwili wrócić do Plasma.
 | Pasek | 34 px, `#1a1917`, tekst `#dad9d7`, akcent `#c14a42` |
 | Workspace'y | I…X (rzymskie), aktywny czerwony |
 | Terminal | kitty, JetBrainsMono Nerd Font Mono 11.5, padding 10 |
-| Powitanie | gradientowy baner + smok ASCII (klasyk „sjm”) |
+| Powitanie | gradientowy baner + geometryczny dinozaur ASCII |
 | Prompt | `jakub@fedora ➜` (strzałka w kolorze `#b3554a`) |
 
 ## Skróty klawiszowe
@@ -205,8 +207,9 @@ i DPMS są odkładane; po ustaniu dźwięku wracają w ciągu 15 s.
 - **Kolory / ramki / gaps:** `~/.config/hypr/hyprland.lua`, sekcja `WYGLĄD`.
 - **Monitory / Hz:** `hl.monitor(...)` na górze pliku.
 - **Pasek:** `~/.config/waybar/style.css` i `config.jsonc`.
-- **Powitanie i smok:** `~/.config/fish/greeting.py` oraz `dragon.txt`.
-  Możesz podmienić `dragon.txt` na dowolną własną grafikę ASCII.
+- **Powitanie i dinozaur:** `~/.config/fish/greeting.py` oraz `dinosaur.txt`.
+  Możesz podmienić `dinosaur.txt` na dowolną własną grafikę ASCII
+  (`dragon.txt` zostaje jako fallback).
 - **Prompt:** `~/.config/fish/functions/fish_prompt.fish`.
 - **Filtr nocny:** `~/.config/hypr/hyprsunset.conf` — 7:00 bez filtra,
   18:00 → 4500 K (łagodny), 21:00 → 3500 K (mocniejszy) do rana.
@@ -260,7 +263,8 @@ Przywraca ostatni backup i (opcjonalnie) usuwa pakiety.
   artefakty, w `hyprland.lua` można ustawić `cursor.no_hardware_cursors = 1`.
 - 280 Hz na DP-1: tryb ustawiony dokładnie na `2560x1440@279.96`.
   Sprawdź `hyprctl monitors` po zalogowaniu.
-- Smok ASCII: klasyczna praca „sjm” (ascii.co.uk), tylko tekst w terminalu.
+- Dinozaur ASCII: własna interpretacja geometrycznego stylu z referencji.
+  `dragon.txt` (klasyk „sjm”, ascii.co.uk) zostaje jako alternatywa.
 
 ## Licencja
 

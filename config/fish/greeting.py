@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Powitanie w terminalu: gradientowy baner + smok z dragon.txt.
+"""Powitanie w terminalu: gradientowy baner + dinozaur z dinosaur.txt.
 
 Czysty tekst + kolory ANSI 24-bit. Bez zewnętrznych zależności.
 """
@@ -56,7 +56,11 @@ def main():
     print(gradient_line(rule, 325, 285))
     print()
 
-    art_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dragon.txt")
+    base = os.path.dirname(os.path.abspath(__file__))
+    art_path = os.path.join(base, "dinosaur.txt")
+    if not os.path.exists(art_path):
+        art_path = os.path.join(base, "dragon.txt")
+
     try:
         with open(art_path, "r", encoding="utf-8") as f:
             lines = [line.rstrip("\n") for line in f]
