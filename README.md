@@ -2,7 +2,7 @@
 
 Kompletny, przygotowany setup Hyprlanda w stylu referencji: płaskie ciemne tło,
 zero zaokrągleń i przerw między oknami, cienkie ramki, minimalny pasek z
-rzymskimi workspace'ami, fish z powitaniem i geometrycznym dinozaurem ASCII.
+rzymskimi workspace'ami, fish z powitaniem i geometrycznym dinozaurem w cylindrze.
 
 ![Podgląd](docs/preview.png)
 
@@ -105,7 +105,7 @@ KDE zostaje nietknięte — możesz w każdej chwili wrócić do Plasma.
 | Pasek | 34 px, `#1a1917`, tekst `#dad9d7`, akcent `#c14a42` |
 | Workspace'y | I…X (rzymskie), aktywny czerwony |
 | Terminal | kitty, JetBrainsMono Nerd Font Mono 11.5, padding 10 |
-| Powitanie | gradientowy baner + geometryczny dinozaur ASCII |
+| Powitanie | gradientowy baner + geometryczny dinozaur w cylindrze |
 | Prompt | `jakub@fedora ➜` (strzałka w kolorze `#b3554a`) |
 
 ## Skróty klawiszowe
@@ -207,7 +207,7 @@ i DPMS są odkładane; po ustaniu dźwięku wracają w ciągu 15 s.
 - **Kolory / ramki / gaps:** `~/.config/hypr/hyprland.lua`, sekcja `WYGLĄD`.
 - **Monitory / Hz:** `hl.monitor(...)` na górze pliku.
 - **Pasek:** `~/.config/waybar/style.css` i `config.jsonc`.
-- **Powitanie i dinozaur:** `~/.config/fish/greeting.py` oraz `dinosaur.txt`.
+- **Powitanie i dinozaur w cylindrze:** `~/.config/fish/greeting.py` oraz `dinosaur.txt`.
   Możesz podmienić `dinosaur.txt` na dowolną własną grafikę ASCII
   (`dragon.txt` zostaje jako fallback).
 - **Prompt:** `~/.config/fish/functions/fish_prompt.fish`.
@@ -263,7 +263,8 @@ Przywraca ostatni backup i (opcjonalnie) usuwa pakiety.
   artefakty, w `hyprland.lua` można ustawić `cursor.no_hardware_cursors = 1`.
 - 280 Hz na DP-1: tryb ustawiony dokładnie na `2560x1440@279.96`.
   Sprawdź `hyprctl monitors` po zalogowaniu.
-- Dinozaur ASCII: własna interpretacja geometrycznego stylu z referencji.
+- Dinozaur ASCII: własna interpretacja geometrycznego stylu z referencji,
+  z dodanym cylindrem.
   `dragon.txt` (klasyk „sjm”, ascii.co.uk) zostaje jako alternatywa.
 
 ## Licencja
