@@ -1,0 +1,44 @@
+window {
+    background-color: #1a1917;
+    border: 2px solid #6c423b;
+    border-radius: 0;
+    color: #dad9d7;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+}
+
+#input {
+    background-color: #1a1917;
+    color: #dad9d7;
+    border: none;
+    border-bottom: 1px solid #2b2826;
+    border-radius: 0;
+    padding: 10px 12px;
+    margin: 0;
+}
+
+#scroll {
+    margin: 0;
+}
+
+#inner-box {
+    margin: 6px;
+}
+
+#entry {
+    padding: 7px 10px;
+    border-radius: 0;
+}
+
+#entry:selected {
+    background-color: #2b2826;
+    color: #ffffff;
+}
+
+#text {
+    color: #dad9d7;
+}
+
+#text:selected {
+    color: #ffffff;
+}

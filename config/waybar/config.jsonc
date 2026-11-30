@@ -1,0 +1,109 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "spacing": 0,
+    "margin-top": 0,
+    "margin-bottom": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+
+    "modules-left": ["custom/launcher", "custom/uptime", "custom/user"],
+    "modules-center": ["hyprland/workspaces"],
+    "modules-right": ["mpris", "cpu", "memory", "custom/notifications", "custom/power", "custom/date"],
+
+    "custom/launcher": {
+        "format": "\uf013",
+        "tooltip": false,
+        "on-click": "hyprlauncher"
+    },
+
+    "custom/uptime": {
+        "exec": "~/.config/waybar/scripts/uptime.sh",
+        "interval": 30,
+        "format": "\uf017 {}",
+        "tooltip": false
+    },
+
+    "custom/user": {
+        "exec": "~/.config/waybar/scripts/user.sh",
+        "interval": "once",
+        "format": "{}",
+        "tooltip": false
+    },
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "1": "I",
+            "2": "II",
+            "3": "III",
+            "4": "IV",
+            "5": "V",
+            "6": "VI",
+            "7": "VII",
+            "8": "VIII",
+            "9": "IX",
+            "10": "X",
+            "11": "XI",
+            "12": "XII",
+            "13": "XIII",
+            "14": "XIV",
+            "15": "XV",
+            "16": "XVI",
+            "17": "XVII",
+            "18": "XVIII",
+            "19": "XIX",
+            "20": "XX"
+        },
+        "all-outputs": false,
+        "persistent-workspaces": {
+            "DP-1": [1, 2, 3, 4, 5],
+            "DP-2": [6, 7, 8, 9, 10]
+        },
+        "sort-by-number": true,
+        "on-click": "activate"
+    },
+
+    "mpris": {
+        "format": "\uf04b {artist} – {title}",
+        "format-paused": "\uf04c {artist} – {title}",
+        "format-stopped": "",
+        "max-length": 48,
+        "interval": 1,
+        "tooltip": false
+    },
+
+    "cpu": {
+        "format": "\uf2db {usage}%",
+        "interval": 2,
+        "tooltip": false
+    },
+
+    "memory": {
+        "format": "\uf0c9 {percentage}%",
+        "interval": 5,
+        "tooltip": false
+    },
+
+    "custom/notifications": {
+        "exec": "~/.config/waybar/scripts/notifications.sh",
+        "interval": 2,
+        "format": "{}",
+        "tooltip": false,
+        "on-click": "dunstctl history-pop"
+    },
+
+    "custom/power": {
+        "format": "\uf011",
+        "tooltip": false,
+        "on-click": "~/.config/hypr/scripts/power.sh"
+    },
+
+    "custom/date": {
+        "exec": "~/.config/waybar/scripts/date.sh",
+        "interval": 30,
+        "format": "{}",
+        "tooltip": false
+    }
+}

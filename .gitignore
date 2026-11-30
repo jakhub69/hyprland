@@ -1,0 +1,9 @@
+# Czcionki są pobierane przez scripts/install-fonts.sh
+assets/fonts/*.ttf
+assets/fonts/*.otf
+*.zip
+
+# Logi i pliki tymczasowe
+*.log
+*.tmp
+.DS_Store

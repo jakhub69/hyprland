@@ -1,0 +1,121 @@
+/* ============================================================
+   Waybar — styl 1:1 z referencji
+   tło #1a1917 · tekst #dad9d7 · akcent #c14a42
+   ============================================================ */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "JetBrainsMono Nerd Font Mono", monospace;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    min-height: 0;
+    min-width: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: #1a1917;
+    color: #dad9d7;
+    border: none;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    padding: 0 12px;
+}
+
+/* ---------- lewa strona ---------- */
+
+#custom-launcher,
+#custom-uptime,
+#custom-user,
+#mpris,
+#cpu,
+#memory,
+#custom-notifications,
+#custom-date {
+    padding: 0 10px;
+    color: #dad9d7;
+    background: transparent;
+    border: none;
+}
+
+#custom-launcher {
+    padding-left: 0;
+    padding-right: 12px;
+}
+
+#custom-uptime,
+#custom-user,
+#mpris,
+#cpu,
+#memory,
+#custom-notifications,
+#custom-date {
+    border-left: 1px solid #2b2826;
+}
+
+/* ---------- workspace'y ---------- */
+
+#workspaces {
+    padding: 0 4px;
+}
+
+#workspaces button {
+    padding: 0 9px;
+    color: #8f8b86;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transition: none;
+}
+
+#workspaces button.occupied {
+    color: #dad9d7;
+}
+
+#workspaces button.active {
+    color: #c14a42;
+}
+
+#workspaces button.urgent {
+    color: #e0a44a;
+}
+
+#workspaces button:hover {
+    color: #ffffff;
+    background: transparent;
+}
+
+/* ---------- prawa strona ---------- */
+
+#cpu {
+    color: #a8c46a;
+}
+
+#memory {
+    color: #dad9d7;
+}
+
+#custom-date {
+    color: #a9a6a2;
+    padding-right: 0;
+}
+
+#custom-notifications {
+    color: #dad9d7;
+}
+
+#custom-power {
+    padding: 0 10px 0 12px;
+    color: #dad9d7;
+    border-left: 1px solid #2b2826;
+}
+
+#custom-power:hover {
+    color: #d9705f;
+}
