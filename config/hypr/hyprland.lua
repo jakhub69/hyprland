@@ -121,7 +121,13 @@ hl.config({
         kb_options        = "",
         kb_rules          = "",
         follow_mouse      = 1,
+
+        -- mysz: bez akceleracji (flat); sensitivity 0 = prędkość natywna.
+        -- Chcesz szybciej/wolniej? zmień sensitivity np. na 0.2 / -0.2.
+        accel_profile     = "flat",
+        force_no_accel    = true,
         sensitivity       = 0,
+
         repeat_rate       = 40,
         repeat_delay      = 250,
         numlock_by_default = false,

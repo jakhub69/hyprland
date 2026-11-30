@@ -211,6 +211,9 @@ i DPMS są odkładane; po ustaniu dźwięku wracają w ciągu 15 s.
   Możesz podmienić `dinosaur.txt` na dowolną własną grafikę ASCII
   (`dragon.txt` zostaje jako fallback).
 - **Prompt:** `~/.config/fish/functions/fish_prompt.fish`.
+- **Mysz:** `accel_profile = flat`, `force_no_accel = true`, `sensitivity = 0`
+  — brak akceleracji; `sensitivity` zmienia tylko prędkość (np. `0.2` szybciej,
+  `-0.2` wolniej).
 - **Filtr nocny:** `~/.config/hypr/hyprsunset.conf` — 7:00 bez filtra,
   18:00 → 4500 K (łagodny), 21:00 → 3500 K (mocniejszy) do rana.
   Ręczny przełącznik: `SUPER + N`.
