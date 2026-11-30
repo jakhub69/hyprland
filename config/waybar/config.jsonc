@@ -15,7 +15,7 @@
     "custom/launcher": {
         "format": "\uf013",
         "tooltip": false,
-        "on-click": "hyprlauncher"
+        "on-click": "~/.config/hypr/scripts/launcher.sh"
     },
 
     "custom/uptime": {

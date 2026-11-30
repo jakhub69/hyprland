@@ -28,7 +28,7 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
 
 - `hyprland` 0.57.2 (konfiguracja **Lua** — od 0.57 `.conf` nie jest już czytany)
 - `hyprpaper`, `hyprlock`, `hypridle`, `hyprsunset`
-- `hyprlauncher` (menu), `hyprshutdown` (menu zasilania), `hyprpicker`
+- `hyprshutdown` (grzeczne wylogowanie), `hyprpicker`
 - `hyprland-guiutils`, `hyprpolkitagent`, `xdg-desktop-portal-hyprland`
 
 **COPR `erikreider/swayosd`:**
@@ -40,7 +40,7 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
 - `waybar`, `kitty`, `fish`, `playerctl`
 - `grim`, `slurp`, `wl-clipboard`, `jq`, `swappy` (zrzuty ekranu + adnotacje)
 - `wf-recorder` (nagrywanie ekranu)
-- `cliphist` + `wofi` (historia schowka)
+- `cliphist` + `wofi` (launcher aplikacji i historia schowka)
 - `pavucontrol` (panel audio), `nm-connection-editor` (panel sieci)
 - `ddcutil` (jasność monitorów po DDC/CI)
 - `dunst` (powiadomienia)
@@ -111,7 +111,7 @@ KDE zostaje nietknięte — możesz w każdej chwili wrócić do Plasma.
 | Skrót | Akcja |
 |---|---|
 | `SUPER + Return` | kitty |
-| `SUPER + R` | hyprlauncher |
+| `SUPER + R` | launcher (wofi, pełna lista aplikacji) |
 | `SUPER + E` | dolphin |
 | `SUPER + B` | firefox |
 | `SUPER + Q` | zamknij okno |

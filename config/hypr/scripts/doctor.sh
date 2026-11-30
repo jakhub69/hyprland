@@ -52,7 +52,7 @@ fi
 section "Komendy"
 missing=0
 for c in Hyprland hyprctl waybar hyprpaper hyprlock hypridle hyprsunset \
-         hyprlauncher hyprshutdown hyprpicker cliphist wofi dunst grim slurp \
+         hyprshutdown hyprpicker cliphist wofi dunst grim slurp \
          wf-recorder swappy swayosd-client pavucontrol nm-connection-editor ddcutil \
          kitty fish notify-send; do
     if ! command -v "$c" >/dev/null 2>&1; then

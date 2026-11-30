@@ -31,8 +31,12 @@ window {
 }
 
 #entry:selected {
+    background-color: #6c423b;
+    color: #f2f0ec;
+}
+
+#entry:hover {
     background-color: #2b2826;
-    color: #ffffff;
 }
 
 #text {
@@ -40,5 +44,5 @@ window {
 }
 
 #text:selected {
-    color: #ffffff;
+    color: #f2f0ec;
 }

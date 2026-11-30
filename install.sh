@@ -31,7 +31,7 @@ info "2/6  Instaluję Hyprland i dodatki"
 # ------------------------------------------------------------
 sudo dnf install -y \
     hyprland hyprpaper hyprlock hypridle \
-    hyprlauncher hyprshutdown hyprpolkitagent hyprpicker hyprsunset hyprland-guiutils \
+    hyprshutdown hyprpolkitagent hyprpicker hyprsunset hyprland-guiutils \
     xdg-desktop-portal-hyprland \
     waybar kitty fish playerctl \
     grim slurp wl-clipboard cliphist wofi jq dunst ddcutil swappy curl unzip \
