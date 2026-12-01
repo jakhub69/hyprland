@@ -259,6 +259,14 @@ hl.window_rule({
     size   = "1200 800",
 })
 
+-- Dock: blur pod półprzezroczystym tłem (nwg-dock-hyprland)
+hl.layer_rule({
+    name         = "dock-blur",
+    match        = { namespace = "nwg-dock" },
+    blur         = true,
+    ignore_alpha = 0.2,
+})
+
 -------------------------------
 --  SKRÓTY KLAWISZOWE
 -------------------------------
@@ -272,6 +280,7 @@ hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("hyprshutdown"))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("~/.config/hypr/scripts/power.sh"))
 
 -- panele i narzędzia
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("~/.config/hypr/scripts/dock.sh toggle"))
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("pavucontrol"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("nm-connection-editor"))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))
@@ -385,6 +394,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
     -- pętla kończy się razem z Hyprlandem (hyprctl przestaje odpowiadać)
     hl.exec_cmd("while hyprctl version >/dev/null 2>&1; do waybar; sleep 1; done")
+    hl.exec_cmd("~/.config/hypr/scripts/dock.sh")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("~/.config/hypr/scripts/wallpaper.sh daemon")
     hl.exec_cmd("dunst")

@@ -28,7 +28,7 @@ info "1/6  Instaluję pakiety (oficjalne + AUR)"
 packages=(
     hyprland hyprpaper hyprlock hypridle hyprsunset hyprpicker hyprpolkitagent
     xdg-desktop-portal-hyprland xdg-desktop-portal xdg-desktop-portal-gtk
-    waybar kitty fish playerctl dolphin firefox
+    waybar nwg-dock-hyprland kitty fish playerctl dolphin firefox
     grim slurp wl-clipboard cliphist wofi jq dunst ddcutil
     pavucontrol wf-recorder swappy libnotify
     networkmanager network-manager-applet polkit
@@ -65,7 +65,7 @@ fi
 info "2/6  Backup obecnych konfiguracji -> $BACKUP"
 # ------------------------------------------------------------
 mkdir -p "$BACKUP"
-for d in hypr waybar kitty fish dunst wofi swayosd swappy; do
+for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland; do
     if [[ -e "$HOME/.config/$d" ]]; then
         cp -a "$HOME/.config/$d" "$BACKUP/"
         info "     zapisano ~/.config/$d"
@@ -76,7 +76,7 @@ done
 info "3/6  Kopiuję konfiguracje"
 # ------------------------------------------------------------
 mkdir -p "$HOME/.config"
-for d in hypr waybar kitty fish dunst wofi swayosd swappy; do
+for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland; do
     rm -rf "$HOME/.config/$d"
     cp -a "$SRC/config/$d" "$HOME/.config/"
 done
@@ -84,6 +84,12 @@ done
 chmod +x "$HOME/.config/hypr/scripts/"*.sh
 chmod +x "$HOME/.config/waybar/scripts/"*.sh
 chmod +x "$HOME/.config/fish/greeting.py"
+
+# Domyślne przypięte aplikacje w docku — tylko gdy nie ma własnej listy
+if [[ ! -f "$HOME/.cache/nwg-dock-pinned" ]]; then
+    install -Dm644 "$SRC/config/nwg-dock-hyprland/pinned" "$HOME/.cache/nwg-dock-pinned"
+    info "     dock: domyślnie przypięte kitty, Firefox, Dolphin"
+fi
 
 # ------------------------------------------------------------
 info "4/6  Instaluję czcionkę JetBrainsMono Nerd Font"

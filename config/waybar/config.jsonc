@@ -10,7 +10,7 @@
 
     "modules-left": ["custom/launcher", "custom/uptime", "custom/user"],
     "modules-center": ["hyprland/workspaces"],
-    "modules-right": ["mpris", "cpu", "memory", "custom/notifications", "custom/power", "custom/date"],
+    "modules-right": ["mpris", "cpu", "memory", "tray", "custom/notifications", "custom/power", "custom/date"],
 
     "custom/launcher": {
         "format": "\uf013",
@@ -84,6 +84,13 @@
         "format": "\uf0c9 {percentage}%",
         "interval": 5,
         "tooltip": false
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8,
+        "show-passive-items": true,
+        "tooltip": true
     },
 
     "custom/notifications": {

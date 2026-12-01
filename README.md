@@ -1,8 +1,9 @@
 # Hyprland 0.57 — dotfiles
 
-Kompletny setup Hyprlanda z konfiguracją w **Lua**: Waybar, wofi, blur i
-przezroczystość, tapety z rotacją, OSD, menu zasilania, zrzuty ekranu,
-nagrywanie i ściągawka skrótów. Instalatory dla **Fedory** i **Archa**.
+Kompletny setup Hyprlanda z konfiguracją w **Lua**: Waybar z trayem, wofi,
+autohide dock, blur i przezroczystość, tapety z rotacją, OSD, menu zasilania,
+zrzuty ekranu, nagrywanie i ściągawka skrótów. Instalatory dla **Fedory**
+i **Archa**.
 
 ![Podgląd](docs/preview.png)
 
@@ -11,14 +12,16 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
 ## Funkcje
 
 - Hyprland **0.57+** z konfiguracją Lua (`hyprland.lua`)
-- Waybar: rzymskie workspace'y, MPRIS, CPU/RAM, powiadomienia, data
+- Waybar: rzymskie workspace'y, MPRIS, CPU/RAM, tray, powiadomienia, data
+- dock **nwg-dock-hyprland**: wysuwa się po najechaniu na dolną krawędź,
+  pinowanie aplikacji (prawy przycisk) i launcher
 - wofi: launcher aplikacji, historia schowka, menu zasilania i tapet
 - blur + przezroczystość (nieaktywne okna oraz terminal)
 - tapety z folderu, losowa rotacja i menu wyboru
 - OSD głośności (SwayOSD), jasność DDC/CI, filtr nocny (hyprsunset)
 - blokada i wygaszanie z warunkami: dźwięk, mikrofon, fullscreen
 - zrzuty ekranu (grim + swappy) i nagrywanie (wf-recorder)
-- skrót `SUPER+K` ze ściągawką, `SUPER+SHIFT+I` z diagnostyką
+- skróty: `SUPER+D` (dock), `SUPER+K` (ściągawka), `SUPER+SHIFT+I` (diagnostyka)
 - instalatory Fedora / Arch, backup configów i rollback
 
 ## Wymagania
@@ -29,6 +32,8 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
   dla AMD/Intel usuń sekcję NVIDIA
 - Domyślna konfiguracja zakłada dwa monitory (DP-1/DP-2); podmień
   `hl.monitor(...)` i reguły workspace'ów na swój układ
+- Dock na Fedorze: x86_64 (gotowa binarka 0.4.11); bez docka reszta
+  setupu nadal działa
 
 ## Instalacja
 
@@ -40,7 +45,11 @@ cd ~/hyprland-setup
 ./install.sh
 ```
 
-Instalator używa COPR `lionheartp/Hyprland` i pakietów Fedory.
+Instalator używa COPR `lionheartp/Hyprland` i `erikreider/swayosd` oraz
+pakietów Fedory. Dock **nwg-dock-hyprland 0.4.11** jest instalowany jako
+gotowa binarka (x86_64) z archiwum Arch Linuksa do `~/.local/bin` — wersja
+z Fedory/COPR (0.3.2) nie obsługuje IPC Hyprlanda 0.57 (Lua). Pobierane
+jest ~2,6 MB; binarka jest zgodna ABI z Fedorą (testowane na F45).
 
 ### Arch Linux
 
@@ -51,12 +60,14 @@ cd ~/hyprland-setup
 ```
 
 Instalator używa `pacman` + AUR (`yay`/`paru`) m.in. dla `hyprshutdown`,
-`hyprland-guiutils` i `swayosd`. Wymaga Hyprland 0.57+.
+`hyprland-guiutils` i `swayosd`. Dock pochodzi z `extra`
+(`nwg-dock-hyprland` 0.4.11). Wymaga Hyprland 0.57+.
 
 Oba instalatory:
 
 - robią backup do `~/.config/backup-hyprland-*`,
 - kopiują konfiguracje i nadają prawa skryptom,
+- instalują dock (Fedora: gotowa binarka 0.4.11; Arch: pakiet z `extra`),
 - instalują czcionkę JetBrainsMono Nerd Font,
 - wyłączają wklejanie middle-click w GTK/Firefox,
 - sprawdzają konfigurację Hyprlanda.
@@ -73,6 +84,7 @@ config/waybar/     config.jsonc, style.css, scripts/
 config/kitty/      kitty.conf
 config/fish/       powitanie, prompt, dinosaur.txt
 config/wofi/       launcher i menu (style)
+config/nwg-dock-hyprland/  dock: style.css, pinned, images/
 config/dunst/      powiadomienia
 config/swayosd/    OSD
 config/swappy/     edytor zrzutów
@@ -89,6 +101,17 @@ docs/              zrzuty do README
 - **Wygląd:** `general.gaps_*`, `decoration.rounding`,
   `decoration.blur`, `decoration.active_opacity` / `inactive_opacity`.
 - **Kolory:** `general.col`, `config/waybar/style.css`, `config/kitty/kitty.conf`.
+- **Dock:** `config/hypr/scripts/dock.sh` (pozycja, rozmiar ikon, monitor
+  przez `-o`); binarka w `~/.local/bin/nwg-dock-hyprland`, dane w
+  `~/.local/share/nwg-dock-hyprland`. Pinowanie: prawy klik na ikonie
+  działającej aplikacji → *Pin*; prawy klik na przypiętej → *Unpin*. Lista:
+  `~/.cache/nwg-dock-pinned` (domyślnie kitty, Firefox, Dolphin).
+  `SUPER + D` pokazuje/ukrywa dock.
+- **Tray:** moduł `tray` w Waybar (ikony StatusNotifierItem: Steam,
+  Discord/Vesktop, Spotify, Telegram itd.). Waybar wymaga
+  `libdbusmenu-gtk3`, instalowanego jako zależność. Waybar rysuje pasek
+  na każdym monitorze, więc tray jest widoczny na obu; jeśli ma być tylko
+  na głównym, trzeba rozdzielić Waybar na dwie instancje.
 - **Skróty:** `hl.bind(...)` w `hyprland.lua`.
 - **Autostart:** `~/.config/hypr/scripts/autostart-apps.sh` (przykład:
   Vesktop, Spotify, Steam) + reguły `workspace` w `hyprland.lua`.
@@ -111,6 +134,8 @@ docs/              zrzuty do README
 | Blur | `size = 10`, `passes = 3`, `vibrancy = 0.25` |
 | Przezroczystość | nieaktywne `0.8`; kitty `0.65` (reguła `kitty-opacity`) |
 | Pasek | 34 px, `#1a1917`, tekst `#dad9d7`, akcent `#c14a42` |
+| Dock | nwg-dock-hyprland, autohide, ikony 40 px, tło `rgba(26,25,23,0.88)` |
+| Tray | moduł Waybar `tray`, ikony 16 px |
 | Terminal | kitty, JetBrainsMono Nerd Font Mono 11.5, padding 10 |
 | Prompt | `user@host ➜` (dynamiczny) |
 
@@ -120,6 +145,7 @@ docs/              zrzuty do README
 |---|---|
 | `SUPER + Return` | terminal (kitty) |
 | `SUPER + R` | launcher (wofi, pełna lista aplikacji) |
+| `SUPER + D` | dock — pokaż/ukryj |
 | `SUPER + E` | pliki (dolphin) |
 | `SUPER + B` | przeglądarka (firefox) |
 | `SUPER + K` | ściągawka skrótów |
@@ -176,6 +202,23 @@ docs/              zrzuty do README
 - Stan: `~/.cache/hypr/wallpaper`.
 - Interwał: `WALLPAPER_INTERVAL` (sekundy).
 
+## Dock
+
+![Dock](docs/dock.png)
+
+`nwg-dock-hyprland` startuje z autostartu w trybie `-d` (auto-hide).
+Najedź myszką na dolną krawędź ekranu — dock się wysunie; po zjechaniu
+schowa się po sekundzie. `SUPER + D` pokazuje/ukrywa go ręcznie.
+
+- **Dodanie aplikacji:** uruchom ją, potem prawy klik na jej ikonie
+  w docku → *Pin*. Ikona zostaje na stałe.
+- **Usunięcie:** prawy klik na przypiętej ikonie → *Unpin*.
+- **Lista przypiętych:** `~/.cache/nwg-dock-pinned` — jedna nazwa
+  `.desktop` bez rozszerzenia na linię (np. `org.mozilla.firefox`).
+- **Launcher:** przycisk na końcu docka otwiera wofi.
+- **Monitor:** domyślnie hotspoty są na wszystkich wyjściach; aby
+  ograniczyć dock do jednego, dodaj `-o DP-1` w `dock.sh`.
+
 ## Autostart (przykład)
 
 `config/hypr/scripts/autostart-apps.sh` wykrywa aplikacje i uruchamia je,
@@ -207,6 +250,11 @@ hyprctl monitors         # stan monitorów
 - NVIDIA: wymagane `nvidia_drm.modeset=1`; env są w `hyprland.lua`.
 - Waybar wstaje w pętli auto-restart; po zmianie configu wystarczy
   `pkill waybar`.
+- Dock nie wstaje: sprawdź `~/.local/bin/nwg-dock-hyprland` (Fedora)
+  albo `pacman -Q nwg-dock-hyprland` (Arch); uruchom ręcznie
+  `~/.config/hypr/scripts/dock.sh`.
+- Tray jest pusty: aplikacja musi wspierać SNI/AppIndicator. Sprawdź
+  `busctl --user list | grep -i StatusNotifier`.
 - Brakujące pakiety AUR (Arch): `hyprshutdown`, `hyprland-guiutils`, `swayosd`.
 
 ## Rollback
@@ -216,12 +264,15 @@ hyprctl monitors         # stan monitorów
 ```
 
 Przywraca ostatni backup konfiguracji. Na Fedorze opcjonalnie usuwa też
-pakiety i COPR; na Archu zostawia pakiety, przywracając tylko configi.
+pakiety, COPR i lokalną binarkę docka; na Archu zostawia pakiety,
+przywracając tylko configi.
 
 ## Licencja
 
 Konfiguracje: MIT — patrz [LICENSE](LICENSE).
 Czcionka JetBrainsMono Nerd Font: OFL (`assets/fonts/OFL.txt`).
+Dock: [nwg-dock-hyprland](https://github.com/nwg-piotr/nwg-dock-hyprland) (MIT);
+binarka 0.4.11 pochodzi z pakietu Arch Linux.
 
 ASCII dinozaur w powitaniu: geometryczny rysunek w stylu z referencji;
 `dragon.txt` (klasyk „sjm”) zostaje jako alternatywa.

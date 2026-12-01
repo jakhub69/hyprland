@@ -18,9 +18,35 @@ command -v dnf >/dev/null || die "Brak dnf — to nie jest Fedora?"
 
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP="$HOME/.config/backup-hyprland-$(date +%Y%m%d-%H%M%S)"
+DOCK_VERSION="0.4.11"
+# Fedora/COPR ma tylko 0.3.2, która nie obsługuje IPC Hyprlanda 0.57 (Lua).
+# Bierzemy gotową binarkę 0.4.11 z archiwum Arch Linuksa (x86_64, ABI OK)
+# i instalujemy ją user-local — bez sudo i bez budowania.
+DOCK_PKG_URL="https://archive.archlinux.org/packages/n/nwg-dock-hyprland/nwg-dock-hyprland-${DOCK_VERSION}-1-x86_64.pkg.tar.zst"
+
+install_dock() {
+    local tmp="$HOME/.cache/hyprland-setup/nwg-dock-$DOCK_VERSION"
+
+    [[ "$(uname -m)" == "x86_64" ]] || { warn "dock: binarka tylko dla x86_64"; return 1; }
+    command -v zstd >/dev/null 2>&1 || { warn "dock: brak zstd"; return 1; }
+
+    info "     instaluję nwg-dock-hyprland $DOCK_VERSION (gotowa binarka)..."
+    rm -rf "$tmp"
+    mkdir -p "$tmp"
+    curl -fsSL "$DOCK_PKG_URL" -o "$tmp/dock.pkg.tar.zst"
+    tar --zstd -xf "$tmp/dock.pkg.tar.zst" -C "$tmp"
+
+    install -Dm755 "$tmp/usr/bin/nwg-dock-hyprland" "$HOME/.local/bin/nwg-dock-hyprland"
+    rm -rf "$HOME/.local/share/nwg-dock-hyprland"
+    install -d "$HOME/.local/share/nwg-dock-hyprland"
+    cp -a "$tmp/usr/share/nwg-dock-hyprland/images" "$HOME/.local/share/nwg-dock-hyprland/"
+    # nasze ikony wskaźników (akcent #c14a42 zamiast domyślnego cyjanu)
+    cp -a "$SRC/config/nwg-dock-hyprland/images/." "$HOME/.local/share/nwg-dock-hyprland/images/"
+    cp -a "$SRC/config/nwg-dock-hyprland/style.css" "$HOME/.local/share/nwg-dock-hyprland/style.css"
+}
 
 # ------------------------------------------------------------
-info "1/6  Włączam repozytorium COPR lionheartp/Hyprland"
+info "1/6  Włączam repozytoria COPR"
 # ------------------------------------------------------------
 sudo dnf install -y dnf-plugins-core >/dev/null
 sudo dnf copr enable -y lionheartp/Hyprland
@@ -37,7 +63,12 @@ sudo dnf install -y \
     grim slurp wl-clipboard cliphist wofi jq dunst ddcutil swappy curl unzip \
     pavucontrol wf-recorder swayosd libnotify \
     xdg-desktop-portal xdg-desktop-portal-gtk \
-    nm-connection-editor
+    nm-connection-editor zstd
+
+# Dock instalujemy user-local; błąd nie blokuje reszty instalacji
+if ! install_dock; then
+    warn "Nie udało się zainstalować nwg-dock-hyprland — dock pominięty"
+fi
 
 # ------------------------------------------------------------
 info "3/6  Instaluję czcionkę JetBrainsMono Nerd Font"
@@ -48,7 +79,7 @@ info "3/6  Instaluję czcionkę JetBrainsMono Nerd Font"
 info "4/6  Backup obecnych konfiguracji -> $BACKUP"
 # ------------------------------------------------------------
 mkdir -p "$BACKUP"
-for d in hypr waybar kitty fish dunst wofi swayosd swappy; do
+for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland; do
     if [[ -e "$HOME/.config/$d" ]]; then
         cp -a "$HOME/.config/$d" "$BACKUP/"
         info "     zapisano ~/.config/$d"
@@ -59,7 +90,7 @@ done
 info "5/6  Kopiuję konfiguracje"
 # ------------------------------------------------------------
 mkdir -p "$HOME/.config"
-for d in hypr waybar kitty fish dunst wofi swayosd swappy; do
+for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland; do
     rm -rf "$HOME/.config/$d"
     cp -a "$SRC/config/$d" "$HOME/.config/"
 done
@@ -67,6 +98,12 @@ done
 chmod +x "$HOME/.config/hypr/scripts/"*.sh
 chmod +x "$HOME/.config/waybar/scripts/"*.sh
 chmod +x "$HOME/.config/fish/greeting.py"
+
+# Domyślne przypięte aplikacje w docku — tylko gdy nie ma własnej listy
+if [[ ! -f "$HOME/.cache/nwg-dock-pinned" ]]; then
+    install -Dm644 "$SRC/config/nwg-dock-hyprland/pinned" "$HOME/.cache/nwg-dock-pinned"
+    info "     dock: domyślnie przypięte kitty, Firefox, Dolphin"
+fi
 
 # ------------------------------------------------------------
 info "5b/6  Wyłączam wklejanie middle-click (GTK + Firefox)"

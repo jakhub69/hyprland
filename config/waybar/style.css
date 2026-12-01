@@ -36,6 +36,7 @@ window#waybar {
 #mpris,
 #cpu,
 #memory,
+#tray,
 #custom-notifications,
 #custom-date {
     padding: 0 10px;
@@ -54,6 +55,7 @@ window#waybar {
 #mpris,
 #cpu,
 #memory,
+#tray,
 #custom-notifications,
 #custom-date {
     border-left: 1px solid #2b2826;
@@ -92,6 +94,20 @@ window#waybar {
 }
 
 /* ---------- prawa strona ---------- */
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+#tray menu {
+    background: #1a1917;
+    color: #dad9d7;
+    border: 1px solid #2b2826;
+}
 
 #cpu {
     color: #a8c46a;

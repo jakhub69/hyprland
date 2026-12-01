@@ -48,6 +48,16 @@ if pgrep -f 'wl-paste.*cliphist' >/dev/null 2>&1; then
 else
     bad "cliphist – brak watcherów"
 fi
+if command -v nwg-dock-hyprland >/dev/null 2>&1 || [[ -x "$HOME/.local/bin/nwg-dock-hyprland" ]]; then
+    ok "nwg-dock-hyprland — binarka"
+else
+    bad "brak nwg-dock-hyprland"
+fi
+if pgrep -f '[n]wg-dock-hyprland' >/dev/null 2>&1; then
+    ok "nwg-dock-hyprland — proces"
+else
+    bad "nwg-dock-hyprland nie działa"
+fi
 
 section "Komendy"
 missing=0
