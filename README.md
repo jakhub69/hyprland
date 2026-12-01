@@ -1,8 +1,8 @@
 # Hyprland 0.57 — Fedora 45 · Ryzen 7 5700X3D · RTX 4070
 
-Kompletny, przygotowany setup Hyprlanda w stylu referencji: płaskie ciemne tło,
-zero zaokrągleń i przerw między oknami, cienkie ramki, minimalny pasek z
-rzymskimi workspace'ami, fish z powitaniem i geometrycznym dinozaurem.
+Kompletny setup Hyprlanda na bazie referencji: płaskie ciemne tło,
+cienkie ramki, zaokrąglone rogi, blur i przezroczystość, minimalny pasek z
+rzymskimi workspace'ami, fish z powitaniem i geometrycznym dinozaurem ASCII.
 
 ![Podgląd](docs/preview.png)
 
@@ -101,17 +101,21 @@ oraz `nvidia_drm.modeset=1` dla NVIDIA.
 Potem wyloguj się i wybierz sesję **Hyprland** na ekranie logowania.
 KDE zostaje nietknięte — możesz w każdej chwili wrócić do Plasma.
 
-## Wygląd (mapowanie referencji)
+## Wygląd
 
-| Referencja | Wartość |
+Na bazie referencji, ale z dodatkami: **gaps, zaokrąglone rogi, blur
+i przezroczystość**.
+
+| Ustawienie | Wartość |
 |---|---|
 | Tło | `#1a1917` (fallback) + tapety z `~/Obrazy/tapety` (losowo, `SUPER+W`) |
 | Ramka aktywna | `#6c423b` (przygaszona cegła) |
 | Ramka nieaktywna | `#3b3736` |
 | Grubość ramki | 2 px |
-| Przerwy | 0 (gaps_in = gaps_out = 0) |
-| Zaokrąglenia | 0 |
-| Blur / cień | wyłączone |
+| Przerwy | `gaps_in = 6`, `gaps_out = 12` |
+| Zaokrąglenia | `rounding = 10` |
+| Blur | `size = 10`, `passes = 3`, `vibrancy = 0.25` |
+| Przezroczystość | nieaktywne `0.8`; kitty `0.65` (reguła `kitty-opacity`) |
 | Pasek | 34 px, `#1a1917`, tekst `#dad9d7`, akcent `#c14a42` |
 | Workspace'y | I…X (rzymskie), aktywny czerwony |
 | Terminal | kitty, JetBrainsMono Nerd Font Mono 11.5, padding 10 |
@@ -246,6 +250,9 @@ i DPMS są odkładane; po ustaniu dźwięku wracają w ciągu 15 s.
   Możesz podmienić `dinosaur.txt` na dowolną własną grafikę ASCII
   (`dragon.txt` zostaje jako fallback).
 - **Prompt:** `~/.config/fish/functions/fish_prompt.fish`.
+- **Wygląd:** `gaps_in = 6`, `gaps_out = 12`, `rounding = 10`;
+  blur `10/3/vibrancy 0.25`; nieaktywne `0.8`, kitty `0.65`
+  (reguła `kitty-opacity`).
 - **Mysz:** `accel_profile = flat`, `force_no_accel = true`, `sensitivity = 0`
   — brak akceleracji; `sensitivity` zmienia tylko prędkość (np. `0.2` szybciej,
   `-0.2` wolniej).
