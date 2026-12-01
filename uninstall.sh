@@ -28,15 +28,19 @@ else
     done
 fi
 
-read -r -p "Usunąć także pakiety Hyprlanda i repozytorium COPR? [t/N] " ans
-if [[ "${ans:-}" =~ ^[tTyY]$ ]]; then
-    info "Usuwam pakiety"
-    sudo dnf remove -y \
-        hyprland hyprpaper hyprlock hypridle \
-        hyprlauncher hyprshutdown hyprpolkitagent hyprpicker hyprsunset swayosd \
-        xdg-desktop-portal-hyprland || true
-    sudo dnf copr remove -y lionheartp/Hyprland || true
-    sudo dnf copr remove -y erikreider/swayosd || true
+if command -v dnf >/dev/null 2>&1; then
+    read -r -p "Usunąć także pakiety Hyprlanda i repozytorium COPR? [t/N] " ans
+    if [[ "${ans:-}" =~ ^[tTyY]$ ]]; then
+        info "Usuwam pakiety"
+        sudo dnf remove -y \
+            hyprland hyprpaper hyprlock hypridle \
+            hyprlauncher hyprshutdown hyprpolkitagent hyprpicker hyprsunset swayosd \
+            xdg-desktop-portal-hyprland || true
+        sudo dnf copr remove -y lionheartp/Hyprland || true
+        sudo dnf copr remove -y erikreider/swayosd || true
+    fi
+else
+    info "Brak dnf (np. Arch) — przywrócono tylko konfiguracje; pakiety zostają."
 fi
 
 info "Gotowe."
