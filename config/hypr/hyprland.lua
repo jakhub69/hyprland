@@ -69,8 +69,8 @@ hl.monitor({
 -------------------------------
 hl.config({
     general = {
-        gaps_in     = 0,
-        gaps_out    = 0,
+        gaps_in     = 6,
+        gaps_out    = 12,
         border_size = 2,
 
         col = {
@@ -85,13 +85,18 @@ hl.config({
     },
 
     decoration = {
-        rounding         = 0,
+        rounding         = 10,
         rounding_power   = 2,
         active_opacity   = 1.0,
-        inactive_opacity = 1.0,
+        inactive_opacity = 0.8,
 
         shadow = { enabled = false },
-        blur   = { enabled = false },
+        blur = {
+            enabled  = true,
+            size     = 10,
+            passes   = 3,
+            vibrancy = 0.25,
+        },
     },
 
     animations = { enabled = true },
@@ -199,6 +204,13 @@ hl.window_rule({
     float  = true,
     center = true,
     size   = "900 620",
+})
+
+-- Przezroczystość terminala (blur pod spodem)
+hl.window_rule({
+    name  = "kitty-opacity",
+    match = { class = "^(kitty)$" },
+    opacity = "0.65 0.6",
 })
 
 -- Autostart aplikacji na konkretnych workspace'ach
