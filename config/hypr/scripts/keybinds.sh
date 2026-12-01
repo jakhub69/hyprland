@@ -61,7 +61,7 @@ h() { printf '\n\033[1;33m%s\033[0m\n' "$1"; }
     k "SUPER + N"               "filtr nocny (hyprsunset)"
 
     h "EKRAN I NAGRYWANIE"
-    k "SUPER + SHIFT + S"       "zrzut obszaru + swappy (podgląd/edycja)"
+    k "SUPER + SHIFT + S"       "zrzut obszaru — hyprscreenshot (adnotacje)"
     k "SUPER + SHIFT + W"       "zrzut okna + swappy"
     k "Print"                   "cały ekran (szybko)"
     k "SUPER + Print"           "aktywny monitor (szybko)"

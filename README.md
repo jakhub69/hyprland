@@ -21,6 +21,8 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
 - OSD głośności (SwayOSD), jasność DDC/CI, filtr nocny (hyprsunset)
 - blokada i wygaszanie z warunkami: dźwięk, mikrofon, fullscreen
 - zrzuty ekranu (grim + swappy) i nagrywanie (wf-recorder)
+- **hyprscreenshot** pod `SUPER+SHIFT+S`: zaznaczanie obszaru, adnotacje,
+  kopiuj/zapisz (hyprtoolkit)
 - skróty: `SUPER+D` (dock), `SUPER+K` (ściągawka), `SUPER+SHIFT+I` (diagnostyka)
 - instalatory Fedora / Arch, backup configów i rollback
 
@@ -92,7 +94,7 @@ config/swappy/     edytor zrzutów
 install.sh         instalator Fedora
 install-arch.sh    instalator Arch Linux
 uninstall.sh       rollback configów
-scripts/           instalacja czcionek itd.
+scripts/           czcionki, hyprscreenshot itd.
 docs/              zrzuty do README
 ```
 
@@ -119,7 +121,8 @@ docs/              zrzuty do README
 - **Tapety:** `WALLPAPER_DIR` (domyślnie `~/Obrazy/tapety`), menu pod `SUPER+W`.
 - **Filtr nocny:** `config/hypr/hyprsunset.conf`.
 - **OSD / audio:** SwayOSD, `pavucontrol`.
-- **Zrzuty / nagrywanie:** `config/hypr/scripts/screenshot.sh` i `record.sh`.
+- **Zrzuty / nagrywanie:** `config/hypr/scripts/screenshot.sh`, `record.sh`
+  i `scripts/install-hyprscreenshot.sh`.
 - **Diagnostyka:** `config/hypr/scripts/doctor.sh` (`SUPER+SHIFT+I`).
 
 ## Domyślny wygląd
@@ -188,7 +191,7 @@ docs/              zrzuty do README
 | `XF86AudioPlay/Next/Prev` | odtwarzacz |
 | `XF86MonBrightness↑ / ↓` | jasność (DDC/CI) |
 | `SUPER + SHIFT + = / -` | jasność (DDC/CI) |
-| `SUPER + SHIFT + S` | zrzut obszaru + swappy |
+| `SUPER + SHIFT + S` | zrzut obszaru — hyprscreenshot (adnotacje) |
 | `SUPER + SHIFT + W` | zrzut okna + swappy |
 | `Print` | cały ekran |
 | `SUPER + Print` | aktywny monitor |
@@ -202,6 +205,22 @@ docs/              zrzuty do README
 - Przy starcie przywracana jest ostatnia tapeta; co 30 min losowana nowa.
 - Stan: `~/.cache/hypr/wallpaper`.
 - Interwał: `WALLPAPER_INTERVAL` (sekundy).
+
+## hyprscreenshot
+
+`SUPER+SHIFT+S` uruchamia
+[hyprscreenshot](https://github.com/hyprwm/hyprscreenshot) — samodzielną
+aplikację na hyprtoolkit (to **nie** plugin Hyprlanda). Pozwala zaznaczyć
+obszar, dodać adnotacje i wybrać Copy / Save / Copy and save.
+
+- Zapis: `~/Pictures/Screenshots` (bind przekazuje `-o`).
+- Budowa/aktualizacja: `./scripts/install-hyprscreenshot.sh`.
+- Wymaga hyprtoolkit z obsługą screencopy. Wersja 0.7.0 z COPR jej nie ma,
+  więc skrypt buduje **hyprtoolkit master** i hyprscreenshot do `~/.local`
+  (przypięte commity); systemowy hyprtoolkit zostaje nietknięty.
+- Zależności buildu instaluje skrypt (Fedora/Arch).
+- Fallback: bez `hyprscreenshot` klawisz uruchamia stary
+  `screenshot.sh region-edit` (swappy).
 
 ## Dock
 
