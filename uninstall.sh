@@ -43,6 +43,18 @@ else
     info "Brak dnf (np. Arch) — przywrócono tylko konfiguracje; pakiety zostają."
 fi
 
+# fumon: przywróć poprzedni drop-in albo usuń nasz
+if [[ -n "${LATEST:-}" && -f "$LATEST/fumon-10-delay.conf" ]]; then
+    install -Dm644 "$LATEST/fumon-10-delay.conf" \
+        "$HOME/.config/systemd/user/fumon.service.d/10-delay.conf"
+    info "  przywrócono fumon.service.d/10-delay.conf"
+else
+    rm -f "$HOME/.config/systemd/user/fumon.service.d/10-delay.conf"
+    rmdir "$HOME/.config/systemd/user/fumon.service.d" 2>/dev/null || true
+fi
+systemctl --user daemon-reload 2>/dev/null || true
+systemctl --user try-restart fumon.service 2>/dev/null || true
+
 pkill -f '[n]wg-dock-hyprland' 2>/dev/null || true
 rm -f "$HOME/.local/bin/nwg-dock-hyprland"
 rm -rf "$HOME/.local/share/nwg-dock-hyprland"

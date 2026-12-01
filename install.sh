@@ -105,6 +105,18 @@ if [[ ! -f "$HOME/.cache/nwg-dock-pinned" ]]; then
     info "     dock: domyślnie przypięte kitty, Firefox, Dolphin"
 fi
 
+# fumon (uwsm): opóźnij sprawdzanie failed units, żeby nie zgłaszał
+# przejściowych błędów portali z poprzedniej sesji
+if [[ -f "$HOME/.config/systemd/user/fumon.service.d/10-delay.conf" ]]; then
+    mkdir -p "$BACKUP"
+    cp -a "$HOME/.config/systemd/user/fumon.service.d/10-delay.conf" \
+        "$BACKUP/fumon-10-delay.conf"
+fi
+install -Dm644 "$SRC/config/systemd/user/fumon.service.d/10-delay.conf" \
+    "$HOME/.config/systemd/user/fumon.service.d/10-delay.conf"
+systemctl --user daemon-reload 2>/dev/null || true
+systemctl --user try-restart fumon.service 2>/dev/null || true
+
 # ------------------------------------------------------------
 info "5b/6  Wyłączam wklejanie middle-click (GTK + Firefox)"
 # ------------------------------------------------------------

@@ -85,6 +85,7 @@ config/kitty/      kitty.conf
 config/fish/       powitanie, prompt, dinosaur.txt
 config/wofi/       launcher i menu (style)
 config/nwg-dock-hyprland/  dock: style.css, pinned, images/
+config/systemd/    drop-in fumon (opóźnienie monitora failed units)
 config/dunst/      powiadomienia
 config/swayosd/    OSD
 config/swappy/     edytor zrzutów
@@ -255,6 +256,12 @@ hyprctl monitors         # stan monitorów
   `~/.config/hypr/scripts/dock.sh`.
 - Tray jest pusty: aplikacja musi wspierać SNI/AppIndicator. Sprawdź
   `busctl --user list | grep -i StatusNotifier`.
+- Po wylogowaniu/zalogowaniu `fumon` (uwsm) może zgłosić chwilowo
+  failed portale (`xdg-desktop-portal-*`). To nie błąd setupu — portale
+  restartują się same. Drop-in
+  `config/systemd/user/fumon.service.d/10-delay.conf` opóźnia sprawdzenie
+  o 8 s. `plasma-kactivitymanagerd` to pozostałość po KDE; w Hyprlandzie
+  nie jest potrzebny i jest czyszczony przy starcie.
 - Brakujące pakiety AUR (Arch): `hyprshutdown`, `hyprland-guiutils`, `swayosd`.
 
 ## Rollback
