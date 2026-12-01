@@ -6,8 +6,6 @@ rzymskimi workspace'ami, fish z powitaniem i geometrycznym dinozaurem ASCII.
 
 ![Podgląd](docs/preview.png)
 
-![Powitanie](docs/greeting.png)
-
 Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/power-menu.png)
 
 > Repozytorium gotowe do wypchnięcia na GitHuba. Instalacja: `./install.sh`.
@@ -248,7 +246,7 @@ i DPMS są odkładane; po ustaniu dźwięku wracają w ciągu 15 s.
 - **Pasek:** `~/.config/waybar/style.css` i `config.jsonc`.
 - **Powitanie i dinozaur:** `~/.config/fish/greeting.py` oraz `dinosaur.txt`.
   Możesz podmienić `dinosaur.txt` na dowolną własną grafikę ASCII
-  (`dragon.txt` zostaje jako fallback).
+  (`dragon.txt` zostaje jako fallback). Zrzut: [docs/greeting.png](docs/greeting.png).
 - **Prompt:** `~/.config/fish/functions/fish_prompt.fish`.
 - **Wygląd:** `gaps_in = 6`, `gaps_out = 12`, `rounding = 10`;
   blur `10/3/vibrancy 0.25`; nieaktywne `0.8`, kitty `0.65`
