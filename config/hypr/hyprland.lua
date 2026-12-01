@@ -381,10 +381,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swayosd-server")
     hl.exec_cmd("hyprpolkitagent 2>/dev/null || /usr/libexec/hyprpolkitagent")
 
-    -- aplikacje użytkownika
-    hl.exec_cmd("/opt/Vesktop/vesktop")
-    hl.exec_cmd("flatpak run com.spotify.Client")
-    hl.exec_cmd("steam")
+    -- aplikacje użytkownika (Vesktop / Spotify / Steam; ścieżki zależne od distro)
+    hl.exec_cmd("~/.config/hypr/scripts/autostart-apps.sh")
 
     -- historia schowka
     hl.exec_cmd("wl-paste --type text --watch cliphist store")

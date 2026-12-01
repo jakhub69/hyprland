@@ -88,6 +88,16 @@ cd ~/hyprland-setup
 
 Dostępne też `make install`, `make lint`, `make doctor`.
 
+### Arch Linux
+
+```bash
+./install-arch.sh
+```
+
+Skrypt używa `pacman` + AUR (`yay`/`paru`) dla `hyprshutdown`,
+`hyprland-guiutils` i `swayosd`. Wymaga Hyprland **0.57+** (konfiguracja Lua)
+oraz `nvidia_drm.modeset=1` dla NVIDIA.
+
 Potem wyloguj się i wybierz sesję **Hyprland** na ekranie logowania.
 KDE zostaje nietknięte — możesz w każdej chwili wrócić do Plasma.
 
@@ -161,9 +171,12 @@ Uruchamiane przy starcie Hyprlanda i przypięte do workspace'ów (bez przełącz
 
 | Aplikacja | Workspace | Monitor |
 |---|---|---|
-| Vesktop (`/opt/Vesktop/vesktop`) | 6 | DP-2 (prawy) |
-| Spotify (`flatpak run com.spotify.Client`) | 2 | DP-1 (lewy) |
-| Steam (`steam`) | 3 | DP-1 (lewy) |
+| Vesktop | 6 | DP-2 (prawy) |
+| Spotify | 2 | DP-1 (lewy) |
+| Steam | 3 | DP-1 (lewy) |
+
+Aplikacje uruchamia `autostart-apps.sh` — wykrywa Vesktop (PATH lub
+`/opt/Vesktop/vesktop`), Spotify (natywny lub Flatpak) i Steam.
 
 ## Workspace'y
 
