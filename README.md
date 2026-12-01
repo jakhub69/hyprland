@@ -212,6 +212,18 @@ zawsze, można dodać kilka pikseli gaps albo przezroczystość paska.
 Jeśli gra dźwięk (aktywne sinki) albo jest pełnoekranowe okno, blokada
 i DPMS są odkładane; po ustaniu dźwięku wracają w ciągu 15 s.
 
+## Nagrywanie
+
+`SUPER + SHIFT + R` — start/stop.
+
+- Nagrywa **monitor, który ma focus w chwili startu**: lewy = DP-1,
+  prawy = DP-2. Zmiana focusu w trakcie **nie przełącza** nagrania — to
+  jeden output, cały monitor 2560×1440.
+- Audio: **monitor domyślnego sinka** (dźwięk systemowy, to co słyszysz).
+  Mikrofon nie jest nagrywany.
+- Powiadomienie przy starcie pokazuje, który monitor i jakie audio.
+- Pliki: `~/Videos/Screencasts`.
+
 ## Personalizacja
 
 - **Kolory / ramki / gaps:** `~/.config/hypr/hyprland.lua`, sekcja `WYGLĄD`.
@@ -233,8 +245,8 @@ i DPMS są odkładane; po ustaniu dźwięku wracają w ciągu 15 s.
 - **Login shell:** pozostaje bash; fish uruchamia się w kitty (`shell fish`).
 - **OSD:** głośność/wyciszenie/odtwarzacz przez `swayosd-client`; jasność
   DDC/CI pokazuje pasek postępu w dunst (SwayOSD nie obsługuje DDC).
-- **Nagrywanie:** `record.sh` nagrywa monitor z aktywnym oknem do
-  `~/Videos/Screencasts`, 60 fps, z dźwiękiem (fallback bez audio).
+- **Nagrywanie:** monitor z focusem w chwili startu + dźwięk systemowy;
+  szczegóły w sekcji [Nagrywanie](#nagrywanie).
 - **Diagnostyka:** `doctor.sh` sprawdza sesję, monitory, procesy, komendy,
   czcionkę, portale i DDC/CI. Uruchomisz go z `SUPER+SHIFT+I`.
 
