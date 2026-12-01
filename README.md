@@ -23,6 +23,9 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
 - zrzuty ekranu (grim + swappy) i nagrywanie (wf-recorder)
 - **hyprscreenshot** pod `SUPER+SHIFT+S`: zaznaczanie obszaru, adnotacje,
   kopiuj/zapisz (hyprtoolkit)
+- **bateria headsetu** w Waybar (`headsetcontrol`): ikona słuchawek + podpis
+  `SŁUCH` + procent, stany ładowanie / naładowana / rozładowywanie,
+  powiadomienia od 30% w dół
 - skróty: `SUPER+D` (dock), `SUPER+K` (ściągawka), `SUPER+SHIFT+I` (diagnostyka)
 - instalatory Fedora / Arch, backup configów i rollback
 
@@ -36,6 +39,8 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
   `hl.monitor(...)` i reguły workspace'ów na swój układ
 - Dock na Fedorze: x86_64 (gotowa binarka 0.4.11); bez docka reszta
   setupu nadal działa
+- `headsetcontrol` (Fedora: COPR `thesapd/headsetcontrol`; Arch: `extra`) —
+  opcjonalnie, tylko dla modułu baterii headsetu
 
 ## Instalacja
 
@@ -110,6 +115,8 @@ docs/              zrzuty do README
   działającej aplikacji → *Pin*; prawy klik na przypiętej → *Unpin*. Lista:
   `~/.cache/nwg-dock-pinned` (domyślnie kitty, Firefox, Dolphin).
   `SUPER + D` pokazuje/ukrywa dock.
+- **Headset:** `config/waybar/scripts/headset.sh` — `headsetcontrol -b -o json`
+  i moduł `custom/headset`; klasy CSS: `full`, `charging`, `discharging`, `low`.
 - **Tray:** moduł `tray` w Waybar (ikony StatusNotifierItem: Steam,
   Discord/Vesktop, Spotify, Telegram itd.). Waybar wymaga
   `libdbusmenu-gtk3`, instalowanego jako zależność. Waybar rysuje pasek
@@ -140,6 +147,7 @@ docs/              zrzuty do README
 | Pasek | 34 px, `#1a1917`, tekst `#dad9d7`, akcent `#c14a42` |
 | Dock | nwg-dock-hyprland, autohide, ikony 40 px, tło `rgba(26,25,23,0.88)` |
 | Tray | moduł Waybar `tray`, ikony 16 px |
+| Headset | Waybar `custom/headset`, ikona słuchawek + `SŁUCH` + %, stany full/charging/discharging/low |
 | Terminal | kitty, JetBrainsMono Nerd Font Mono 11.5, padding 10 |
 | Prompt | `user@host ➜` (dynamiczny) |
 
@@ -224,6 +232,30 @@ obszar, dodać adnotacje i wybrać Copy / Save / Copy and save.
 - Fallback: bez `hyprscreenshot` klawisz uruchamia stary
   `screenshot.sh region-edit` (swappy).
 
+## Bateria headsetu
+
+Waybar pokazuje status baterii bezprzewodowego headsetu przez
+`headsetcontrol` (np. SteelSeries Arctis Nova 7). Moduł `custom/headset`
+odświeża się co 30 s: **ikona słuchawek + podpis `SŁUCH` + procent**
+(żeby nie wyglądało to jak suwak głośności ani bateria laptopa),
+a tooltip zawiera nazwę urządzenia i stan:
+
+- **Ładowanie** — żółty, dodatkowo ikona błyskawicy,
+- **Naładowana** — zielony (100% lub status `BATTERY_FULL`),
+- **Rozładowywanie** — biały,
+- **low** — czerwony, gdy poziom spadnie do ≤15%.
+
+Powiadomienia (Dunst) wysyłane są przy **30%, 20%, 10% i 5%**, tylko podczas
+rozładowywania. Kolejne progi nie powtarzają się; stan jest w
+`~/.cache/hypr/headset-battery`. Ładowanie/pełna bateria resetuje licznik.
+
+Gdy headset jest wyłączony/rozłączony, moduł znika. Test:
+
+```bash
+headsetcontrol -b -o json
+~/.config/waybar/scripts/headset.sh
+```
+
 ## Dock
 
 ![Dock](docs/dock.png)
@@ -277,6 +309,8 @@ hyprctl monitors         # stan monitorów
   `~/.config/hypr/scripts/dock.sh`.
 - Tray jest pusty: aplikacja musi wspierać SNI/AppIndicator. Sprawdź
   `busctl --user list | grep -i StatusNotifier`.
+- Bateria headsetu się nie pokazuje: sprawdź `headsetcontrol -b -o json`;
+  moduł znika, gdy headset jest wyłączony lub urządzenie nie jest wspierane.
 - Po wylogowaniu/zalogowaniu `fumon` (uwsm) może zgłosić chwilowo
   failed portale (`xdg-desktop-portal-*`). To nie błąd setupu — portale
   restartują się same. Drop-in

@@ -51,6 +51,8 @@ info "1/6  Włączam repozytoria COPR"
 sudo dnf install -y dnf-plugins-core >/dev/null
 sudo dnf copr enable -y lionheartp/Hyprland
 sudo dnf copr enable -y erikreider/swayosd
+sudo dnf copr enable -y thesapd/headsetcontrol \
+    || warn "COPR thesapd/headsetcontrol niedostępny — moduł baterii headsetu pominięty"
 
 # ------------------------------------------------------------
 info "2/6  Instaluję Hyprland i dodatki"
@@ -69,6 +71,10 @@ sudo dnf install -y \
 if ! install_dock; then
     warn "Nie udało się zainstalować nwg-dock-hyprland — dock pominięty"
 fi
+
+# headsetcontrol: bateria bezprzewodowego headsetu w Waybar
+sudo dnf install -y headsetcontrol \
+    || warn "Nie udało się zainstalować headsetcontrol — moduł baterii headsetu pominięty"
 
 # ------------------------------------------------------------
 info "3/6  Instaluję czcionkę JetBrainsMono Nerd Font"

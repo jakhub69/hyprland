@@ -28,7 +28,7 @@ info "1/6  Instaluję pakiety (oficjalne + AUR)"
 packages=(
     hyprland hyprpaper hyprlock hypridle hyprsunset hyprpicker hyprpolkitagent
     xdg-desktop-portal-hyprland xdg-desktop-portal xdg-desktop-portal-gtk
-    waybar nwg-dock-hyprland kitty fish playerctl dolphin firefox
+    waybar nwg-dock-hyprland kitty fish playerctl dolphin firefox headsetcontrol
     grim slurp wl-clipboard cliphist wofi jq dunst ddcutil
     pavucontrol wf-recorder swappy libnotify
     networkmanager network-manager-applet polkit

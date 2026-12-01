@@ -10,7 +10,7 @@
 
     "modules-left": ["custom/launcher", "custom/uptime", "custom/user"],
     "modules-center": ["hyprland/workspaces"],
-    "modules-right": ["mpris", "cpu", "memory", "tray", "custom/notifications", "custom/power", "custom/date"],
+    "modules-right": ["mpris", "cpu", "memory", "custom/headset", "tray", "custom/notifications", "custom/power", "custom/date"],
 
     "custom/launcher": {
         "format": "\uf013",
@@ -84,6 +84,15 @@
         "format": "\uf0c9 {percentage}%",
         "interval": 5,
         "tooltip": false
+    },
+
+    "custom/headset": {
+        "exec": "~/.config/waybar/scripts/headset.sh",
+        "interval": 30,
+        "return-type": "json",
+        "format": "{text}",
+        "hide-empty-text": true,
+        "tooltip": true
     },
 
     "tray": {

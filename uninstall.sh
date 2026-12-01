@@ -35,9 +35,10 @@ if command -v dnf >/dev/null 2>&1; then
         sudo dnf remove -y \
             hyprland hyprpaper hyprlock hypridle \
             hyprlauncher hyprshutdown hyprpolkitagent hyprpicker hyprsunset swayosd \
-            nwg-dock-hyprland xdg-desktop-portal-hyprland || true
+            nwg-dock-hyprland headsetcontrol xdg-desktop-portal-hyprland || true
         sudo dnf copr remove -y lionheartp/Hyprland || true
         sudo dnf copr remove -y erikreider/swayosd || true
+        sudo dnf copr remove -y thesapd/headsetcontrol || true
     fi
 else
     info "Brak dnf (np. Arch) — przywrócono tylko konfiguracje; pakiety zostają."

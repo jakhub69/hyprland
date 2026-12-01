@@ -36,6 +36,7 @@ window#waybar {
 #mpris,
 #cpu,
 #memory,
+#custom-headset,
 #tray,
 #custom-notifications,
 #custom-date {
@@ -55,6 +56,7 @@ window#waybar {
 #mpris,
 #cpu,
 #memory,
+#custom-headset,
 #tray,
 #custom-notifications,
 #custom-date {
@@ -107,6 +109,26 @@ window#waybar {
     background: #1a1917;
     color: #dad9d7;
     border: 1px solid #2b2826;
+}
+
+#custom-headset {
+    color: #dad9d7;
+}
+
+#custom-headset.full {
+    color: #a8c46a;
+}
+
+#custom-headset.charging {
+    color: #e0a44a;
+}
+
+#custom-headset.discharging {
+    color: #dad9d7;
+}
+
+#custom-headset.low {
+    color: #d9705f;
 }
 
 #cpu {
