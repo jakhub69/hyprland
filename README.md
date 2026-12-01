@@ -155,6 +155,16 @@ KDE zostaje nietknięte — możesz w każdej chwili wrócić do Plasma.
 | `SHIFT + Print` | obszar (szybko, bez edytora) |
 | `ALT + Print` | okno (szybko, bez edytora) |
 
+## Autostart
+
+Uruchamiane przy starcie Hyprlanda i przypięte do workspace'ów (bez przełączania fokusu):
+
+| Aplikacja | Workspace | Monitor |
+|---|---|---|
+| Vesktop (`/opt/Vesktop/vesktop`) | 6 | DP-2 (prawy) |
+| Spotify (`flatpak run com.spotify.Client`) | 2 | DP-1 (lewy) |
+| Steam (`steam`) | 3 | DP-1 (lewy) |
+
 ## Workspace'y
 
 - **DP-1 (lewy):** 1–5

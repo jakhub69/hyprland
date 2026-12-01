@@ -201,6 +201,25 @@ hl.window_rule({
     size   = "900 620",
 })
 
+-- Autostart aplikacji na konkretnych workspace'ach
+hl.window_rule({
+    name  = "vesktop-workspace",
+    match = { class = "^(vesktop)$" },
+    workspace = "6 silent",
+})
+
+hl.window_rule({
+    name  = "spotify-workspace",
+    match = { class = "^(spotify|com\\.spotify\\.Client)$" },
+    workspace = "2 silent",
+})
+
+hl.window_rule({
+    name  = "steam-workspace",
+    match = { class = "^(steam|Steam|com\\.valvesoftware\\.Steam)$" },
+    workspace = "3 silent",
+})
+
 -- Okno ściągawki skrótów
 hl.window_rule({
     name  = "keybinds-window",
@@ -361,6 +380,11 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprsunset")
     hl.exec_cmd("swayosd-server")
     hl.exec_cmd("hyprpolkitagent 2>/dev/null || /usr/libexec/hyprpolkitagent")
+
+    -- aplikacje użytkownika
+    hl.exec_cmd("/opt/Vesktop/vesktop")
+    hl.exec_cmd("flatpak run com.spotify.Client")
+    hl.exec_cmd("steam")
 
     -- historia schowka
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
