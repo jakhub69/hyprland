@@ -216,8 +216,10 @@ obszar, dodać adnotacje i wybrać Copy / Save / Copy and save.
 - Zapis: `~/Pictures/Screenshots` (bind przekazuje `-o`).
 - Budowa/aktualizacja: `./scripts/install-hyprscreenshot.sh`.
 - Wymaga hyprtoolkit z obsługą screencopy. Wersja 0.7.0 z COPR jej nie ma,
-  więc skrypt buduje **hyprtoolkit master** i hyprscreenshot do `~/.local`
-  (przypięte commity); systemowy hyprtoolkit zostaje nietknięty.
+  więc skrypt buduje **hyprtoolkit master** i hyprscreenshot do `~/.local`.
+- Skrypt pobiera **najnowszy commit `main`** obu repozytoriów przy każdym
+  uruchomieniu (bez pinowania); cache jest kluczowany hashem commita.
+  Systemowy hyprtoolkit zostaje nietknięty.
 - Zależności buildu instaluje skrypt (Fedora/Arch).
 - Fallback: bez `hyprscreenshot` klawisz uruchamia stary
   `screenshot.sh region-edit` (swappy).

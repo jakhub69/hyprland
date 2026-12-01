@@ -7,6 +7,9 @@
 #  Screencopy.hpp, więc skrypt buduje też hyprtoolkit master.
 #  Systemowy hyprtoolkit zostaje nietknięty.
 #
+#  Skrypt pobiera ZAWSZE najnowszy commit main z obu repozytoriów
+#  (bez pinowania). Cache jest kluczowany hashem commita.
+#
 #  Instaluje:
 #    ~/.local/bin/hyprscreenshot
 #    ~/.local/share/applications/hyprscreenshot.desktop
@@ -17,8 +20,8 @@
 # ============================================================
 set -euo pipefail
 
-HT_COMMIT="a543b335fa6fdaf660088af08848ab7bcca3382e"
-HS_COMMIT="8491dbe01c77b8dad9cd705df9a74f019aa9454d"
+HS_REPO="https://github.com/hyprwm/hyprscreenshot.git"
+HT_REPO="https://github.com/hyprwm/hyprtoolkit.git"
 PREFIX="$HOME/.local"
 CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/hyprscreenshot"
 
@@ -36,8 +39,9 @@ missing=()
 for p in hyprtoolkit hyprutils pixman-1 libdrm cairo xkbcommon libpng; do
     pkg-config --exists "$p" 2>/dev/null || missing+=("$p")
 done
-command -v cmake     >/dev/null 2>&1 || missing+=("cmake")
-command -v c++       >/dev/null 2>&1 || missing+=("c++")
+command -v git   >/dev/null 2>&1 || missing+=("git")
+command -v cmake >/dev/null 2>&1 || missing+=("cmake")
+command -v c++   >/dev/null 2>&1 || missing+=("c++")
 command -v hyprwayland-scanner >/dev/null 2>&1 || missing+=("hyprwayland-scanner")
 
 if (( ${#missing[@]} > 0 )); then
@@ -45,7 +49,7 @@ if (( ${#missing[@]} > 0 )); then
     if command -v dnf >/dev/null 2>&1; then
         info "Instaluję zależności (Fedora)"
         sudo dnf install -y \
-            cmake gcc-c++ pkgconf-pkg-config \
+            cmake gcc-c++ git pkgconf-pkg-config \
             hyprtoolkit-devel hyprutils-devel \
             hyprgraphics-devel aquamarine-devel hyprlang-devel \
             pixman-devel libdrm-devel cairo-devel libxkbcommon-devel libpng-devel \
@@ -53,29 +57,52 @@ if (( ${#missing[@]} > 0 )); then
     elif command -v pacman >/dev/null 2>&1; then
         info "Instaluję zależności (Arch)"
         sudo pacman -S --needed --noconfirm \
-            cmake gcc pkgconf hyprwayland-scanner \
+            cmake gcc git pkgconf hyprwayland-scanner \
             hyprtoolkit hyprutils hyprgraphics aquamarine hyprlang \
             pixman libdrm cairo libxkbcommon libpng pango iniparser abseil-cpp mesa libglvnd
     else
-        die "Zainstaluj ręcznie: cmake, g++, pkg-config, hyprtoolkit-devel, hyprutils-devel, hyprgraphics-devel, aquamarine-devel, hyprlang-devel, pixman-devel, libdrm-devel, cairo-devel, libxkbcommon-devel, libpng-devel, hyprwayland-scanner-devel."
+        die "Zainstaluj ręcznie: cmake, g++, git, pkg-config, hyprtoolkit-devel, hyprutils-devel, hyprgraphics-devel, aquamarine-devel, hyprlang-devel, pixman-devel, libdrm-devel, cairo-devel, libxkbcommon-devel, libpng-devel, hyprwayland-scanner-devel."
     fi
 fi
 
 command -v cmake >/dev/null 2>&1 || die "Brak cmake."
+command -v git >/dev/null 2>&1 || die "Brak git."
 command -v hyprwayland-scanner >/dev/null 2>&1 || die "Brak hyprwayland-scanner."
+
+resolve_commit() {
+    local repo="$1"
+    local commit
+    commit="$(git ls-remote "$repo" HEAD | awk 'NR==1 {print $1}')"
+    [[ -n "$commit" ]] || die "Nie mogę pobrać najnowszego commita z $repo"
+    printf '%s' "$commit"
+}
+
+HT_COMMIT="$(resolve_commit "$HT_REPO")"
+HS_COMMIT="$(resolve_commit "$HS_REPO")"
+info "hyprtoolkit:      $HT_COMMIT"
+info "hyprscreenshot:   $HS_COMMIT"
+
+fetch() {
+    local repo="$1"
+    local commit="$2"
+    local dest="$3"
+
+    if [[ ! -f "$dest/CMakeLists.txt" ]]; then
+        local slug="${repo#https://github.com/}"
+        slug="${slug%.git}"
+        info "Pobieram $(basename "$slug") ($commit)"
+        rm -rf "$dest"
+        mkdir -p "$dest"
+        curl -fsSL "https://github.com/${slug}/archive/${commit}.tar.gz" \
+            | tar -xz -C "$dest" --strip-components=1
+    fi
+}
 
 build_hyprtoolkit() {
     local src="$CACHE/hyprtoolkit-src-$HT_COMMIT"
     local build="$CACHE/hyprtoolkit-build-$HT_COMMIT"
 
-    if [[ ! -f "$src/CMakeLists.txt" ]]; then
-        info "Pobieram hyprtoolkit ($HT_COMMIT)"
-        rm -rf "$src"
-        mkdir -p "$src"
-        curl -fsSL "https://github.com/hyprwm/hyprtoolkit/archive/$HT_COMMIT.tar.gz" \
-            | tar -xz -C "$src" --strip-components=1
-    fi
-
+    fetch "$HT_REPO" "$HT_COMMIT" "$src"
     info "Buduję hyprtoolkit master (Release)"
     rm -rf "$build"
     cmake -S "$src" -B "$build" \
@@ -86,26 +113,16 @@ build_hyprtoolkit() {
     cmake --install "$build"
 }
 
-HT_INCLUDE="$(pkg-config --variable=includedir hyprtoolkit 2>/dev/null || true)"
-if [[ -z "$HT_INCLUDE" || ! -f "$HT_INCLUDE/hyprtoolkit/core/Screencopy.hpp" ]]; then
-    build_hyprtoolkit
-    HT_INCLUDE="$(pkg-config --variable=includedir hyprtoolkit)"
-fi
-
-[[ -f "$HT_INCLUDE/hyprtoolkit/core/Screencopy.hpp" ]] || \
-    die "hyprtoolkit nadal nie ma Screencopy.hpp (zły PKG_CONFIG_PATH?)"
-
 HS_SRC="$CACHE/hyprscreenshot-src-$HS_COMMIT"
 HS_BUILD="$CACHE/hyprscreenshot-build-$HS_COMMIT"
 
-if [[ ! -f "$HS_SRC/CMakeLists.txt" ]]; then
-    info "Pobieram hyprscreenshot ($HS_COMMIT)"
-    rm -rf "$HS_SRC"
-    mkdir -p "$HS_SRC"
-    curl -fsSL "https://github.com/hyprwm/hyprscreenshot/archive/$HS_COMMIT.tar.gz" \
-        | tar -xz -C "$HS_SRC" --strip-components=1
-fi
+build_hyprtoolkit
 
+HT_INCLUDE="$(pkg-config --variable=includedir hyprtoolkit)"
+[[ -f "$HT_INCLUDE/hyprtoolkit/core/Screencopy.hpp" ]] || \
+    die "hyprtoolkit nadal nie ma Screencopy.hpp (zły PKG_CONFIG_PATH?)"
+
+fetch "$HS_REPO" "$HS_COMMIT" "$HS_SRC"
 info "Buduję hyprscreenshot (Release)"
 rm -rf "$HS_BUILD"
 cmake -S "$HS_SRC" -B "$HS_BUILD" \
