@@ -117,6 +117,10 @@ chmod +x "$HOME/.config/hypr/scripts/"*.sh
 chmod +x "$HOME/.config/waybar/scripts/"*.sh
 chmod +x "$HOME/.config/fish/greeting.py"
 
+# Domyślne aplikacje: Loupe (obrazy), mpv (wideo), Nemo (foldery),
+# File Roller (archiwa), Text Editor (tekst).
+"$SRC/scripts/set-defaults.sh" || warn "Nie udało się ustawić domyślnych aplikacji."
+
 # Domyślne przypięte aplikacje w docku — tylko gdy nie ma własnej listy
 if [[ ! -f "$HOME/.cache/nwg-dock-pinned" ]]; then
     install -Dm644 "$SRC/config/nwg-dock-hyprland/pinned" "$HOME/.cache/nwg-dock-pinned"

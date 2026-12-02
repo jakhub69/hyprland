@@ -104,7 +104,7 @@ config/swappy/     edytor zrzutów
 install.sh         instalator Fedora
 install-arch.sh    instalator Arch Linux
 uninstall.sh       rollback configów
-scripts/           czcionki, hyprscreenshot itd.
+scripts/           czcionki, hyprscreenshot, domyślne aplikacje itd.
 docs/              zrzuty do README
 ```
 
@@ -135,6 +135,11 @@ docs/              zrzuty do README
 - **OSD / audio:** SwayOSD, `pavucontrol`.
 - **Zrzuty / nagrywanie:** `config/hypr/scripts/screenshot.sh`, `record.sh`
   i `scripts/install-hyprscreenshot.sh`.
+- **Domyślne aplikacje:** `scripts/set-defaults.sh` ustawia w
+  `~/.config/mimeapps.list`: Loupe (obrazy), mpv (wideo), Nemo (foldery,
+  także „pokaż w folderze” z przeglądarek), File Roller (archiwa),
+  GNOME Text Editor (tekst). Uruchom ponownie ten skrypt po zmianie
+  preferencji.
 - **Diagnostyka:** `config/hypr/scripts/doctor.sh` (`SUPER+SHIFT+I`).
 
 ## Domyślny wygląd
