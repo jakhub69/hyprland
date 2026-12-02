@@ -4,9 +4,9 @@
     monitor = 0
     follow = mouse
     width = 380
-    height = 140
+    height = (0, 140)
     origin = top-right
-    offset = 16x44
+    offset = (16, 44)
     scale = 0
 
     notification_limit = 5
@@ -48,8 +48,6 @@
     class = Dunst
     corner_radius = 0
     force_xwayland = false
-    startup_notification = false
-    verbosity = mesg
 
     mouse_left_click = close_current
     mouse_middle_click = do_action, close_current
