@@ -7,7 +7,7 @@
 @define-color theme_fg_color #dad9d7;
 @define-color theme_base_color #22201e;
 @define-color theme_text_color #dad9d7;
-@define-color theme_selected_bg_color #6c423b;
+@define-color theme_selected_bg_color #b3554a;
 @define-color theme_selected_fg_color #f2f0ec;
 
 @define-color theme_unfocused_bg_color #1f1d1b;
@@ -34,7 +34,7 @@
 
 selection,
 *:selected {
-    background-color: #6c423b;
+    background-color: #b3554a;
     color: #f2f0ec;
 }
 
@@ -63,6 +63,15 @@ iconview,
 treeview.view {
     background-color: #22201e;
     color: #dad9d7;
+}
+
+/* Wyraźne zaznaczenie w Nemo (ikony i lista) — musi być po .view,
+   inaczej reguła .view nadpisuje tło :selected. */
+.view:selected,
+iconview:selected,
+treeview.view:selected {
+    background-color: #b3554a;
+    color: #f2f0ec;
 }
 
 menu,
