@@ -2,6 +2,9 @@
 #  fish — powitanie + prompt jak z referencji
 # ============================================================
 
+# Lokalnie budowane narzędzia (hyprscreenshot, dock na Fedorze itd.)
+fish_add_path --prepend "$HOME/.local/bin"
+
 if status is-interactive
     # nie używaj domyślnego powitania fish
     set -g fish_greeting ""

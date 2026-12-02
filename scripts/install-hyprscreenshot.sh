@@ -25,8 +25,14 @@ HT_REPO="https://github.com/hyprwm/hyprtoolkit.git"
 PREFIX="$HOME/.local"
 CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/hyprscreenshot"
 
+# Arch domyślnie instaluje biblioteki do lib/, Fedora do lib64/.
+# Wymuszamy lib64 w obu przypadkach, żeby RPATH binarki był zawsze
+# poprawny (inaczej na Archu linker bierze systemowy hyprtoolkit
+# i hyprscreenshot segfaultuje).
+LIBDIR="lib64"
+
 # Lokalny hyprtoolkit ma pierwszeństwo przed systemowym.
-export PKG_CONFIG_PATH="$PREFIX/lib64/pkgconfig:$PREFIX/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+export PKG_CONFIG_PATH="$PREFIX/$LIBDIR/pkgconfig:$PREFIX/lib/pkgconfig:$PREFIX/lib64/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 export CMAKE_PREFIX_PATH="$PREFIX${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
 
 info() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
@@ -108,7 +114,8 @@ build_hyprtoolkit() {
     cmake -S "$src" -B "$build" \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX="$PREFIX" \
-        -DCMAKE_INSTALL_RPATH="$PREFIX/lib64"
+        -DCMAKE_INSTALL_LIBDIR="$LIBDIR" \
+        -DCMAKE_INSTALL_RPATH="$PREFIX/$LIBDIR;$PREFIX/lib"
     cmake --build "$build" -j"$(nproc)"
     cmake --install "$build"
 }
@@ -128,7 +135,8 @@ rm -rf "$HS_BUILD"
 cmake -S "$HS_SRC" -B "$HS_BUILD" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX="$PREFIX" \
-    -DCMAKE_INSTALL_RPATH="$PREFIX/lib64"
+    -DCMAKE_INSTALL_LIBDIR="$LIBDIR" \
+    -DCMAKE_INSTALL_RPATH="$PREFIX/$LIBDIR;$PREFIX/lib"
 cmake --build "$HS_BUILD" -j"$(nproc)"
 
 info "Instaluję do ~/.local"

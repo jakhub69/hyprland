@@ -321,6 +321,10 @@ hyprctl monitors         # stan monitorów
   `config/systemd/user/fumon.service.d/10-delay.conf` opóźnia sprawdzenie
   o 8 s. `plasma-kactivitymanagerd` to pozostałość po KDE; w Hyprlandzie
   nie jest potrzebny i jest czyszczony przy starcie.
+- `hyprscreenshot` segfaultuje na Archu: binarka musi ładować lokalny
+  `~/.local/lib64/libhyprtoolkit.so.7` (systemowy 0.7.0 nie ma
+  `Screencopy`). Przeinstaluj `./scripts/install-hyprscreenshot.sh`;
+  sprawdź `ldd ~/.local/bin/hyprscreenshot | grep hyprtoolkit`.
 - Brakujące pakiety AUR (Arch): `hyprshutdown`, `hyprland-guiutils`, `swayosd`.
 
 ## Rollback
