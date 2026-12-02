@@ -12,11 +12,16 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
 ## Funkcje
 
 - Hyprland **0.57+** z konfiguracją Lua (`hyprland.lua`)
-- Waybar: rzymskie workspace'y, MPRIS, CPU/RAM, tray, powiadomienia, data
+- Waybar: rzymskie workspace'y, MPRIS, CPU/RAM, tray, powiadomienia, data,
+  dostępne aktualizacje pacmana
 - dock **nwg-dock-hyprland**: wysuwa się po najechaniu na dolną krawędź,
   pinowanie aplikacji (prawy przycisk) i launcher
-- wofi: launcher aplikacji, historia schowka, menu zasilania i tapet
-- blur + przezroczystość (nieaktywne okna oraz terminal)
+- wofi: launcher aplikacji, historia schowka, menu zasilania i tapet;
+  ikony aplikacji, przezroczystość i blur
+- blur + przezroczystość: nieaktywne okna, terminal oraz warstwy Waybar,
+  wofi, dunst i dock
+- spójny ciemny motyw **GTK3/GTK4** („warm stone”) dopasowany do palety
+  Hyprlanda; Qt korzysta z motywu GTK (`QT_QPA_PLATFORMTHEME=gtk3`)
 - tapety z folderu, losowa rotacja i menu wyboru
 - OSD głośności (SwayOSD), jasność DDC/CI, filtr nocny (hyprsunset)
 - blokada i wygaszanie z warunkami: dźwięk, mikrofon, fullscreen
@@ -43,6 +48,8 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
   setupu nadal działa
 - `headsetcontrol` (Fedora: COPR `thesapd/headsetcontrol`; Arch: `extra`) —
   opcjonalnie, tylko dla modułu baterii headsetu
+- `pacman-contrib` (Arch, instalowany przez `install-arch.sh`) — daje
+  `checkupdates` dla modułu aktualizacji; bez niego skrypt używa `pacman -Qu`
 
 ## Instalacja
 
@@ -77,6 +84,8 @@ Oba instalatory:
 
 - robią backup do `~/.config/backup-hyprland-*`,
 - kopiują konfiguracje i nadają prawa skryptom,
+- kopiują motyw GTK3/GTK4 (`gtk-3.0`, `gtk-4.0`),
+- ustawiają domyślne aplikacje (`scripts/set-defaults.sh`),
 - instalują dock (Fedora: gotowa binarka 0.4.11; Arch: pakiet z `extra`),
 - instalują Nemo, imv, Loupe, mpv, GNOME Text Editor, gvfs/udisks2/ntfs-3g,
 - instalują czcionkę JetBrainsMono Nerd Font,
@@ -95,7 +104,9 @@ config/hypr/       hyprland.lua, hyprpaper, hyprlock, hypridle,
 config/waybar/     config.jsonc, style.css, scripts/
 config/kitty/      kitty.conf
 config/fish/       powitanie, prompt, dinosaur.txt
-config/wofi/       launcher i menu (style)
+config/wofi/       launcher i menu (ikony, przezroczystość, blur)
+config/gtk-3.0/    motyw GTK3 „warm stone”
+config/gtk-4.0/    motyw GTK4/libadwaita
 config/nwg-dock-hyprland/  dock: style.css, pinned, images/
 config/systemd/    drop-in fumon (opóźnienie monitora failed units)
 config/dunst/      powiadomienia
@@ -113,7 +124,17 @@ docs/              zrzuty do README
 - **Monitory:** `hl.monitor(...)` w `hyprland.lua`.
 - **Wygląd:** `general.gaps_*`, `decoration.rounding`,
   `decoration.blur`, `decoration.active_opacity` / `inactive_opacity`.
-- **Kolory:** `general.col`, `config/waybar/style.css`, `config/kitty/kitty.conf`.
+- **Kolory:** `general.col`, `config/waybar/style.css`, `config/kitty/kitty.conf`,
+  `config/gtk-3.0/gtk.css`, `config/gtk-4.0/gtk.css`.
+- **Motyw GTK/Qt:** `config/gtk-3.0/` i `config/gtk-4.0/` (ciemny Adwaita +
+  paleta „warm stone”); Qt dostaje `QT_QPA_PLATFORMTHEME=gtk3` i dziedziczy
+  motyw GTK. Wymaga restartu aplikacji po zmianie.
+- **Blur warstw:** `hl.layer_rule(...)` w `hyprland.lua` dla namespace'ów
+  `waybar`, `notifications` (dunst), `wofi` i `nwg-dock`; tła tych warstw
+  muszą być półprzezroczyste.
+- **Aktualizacje:** `config/waybar/scripts/updates.sh` (moduł
+  `custom/updates`) używa `checkupdates`, a bez niego `pacman -Qu`.
+  Klik otwiera listę pakietów w kitty; przy zerze moduł jest ukryty.
 - **Dock:** `config/hypr/scripts/dock.sh` (pozycja, rozmiar ikon, monitor
   przez `-o`); binarka w `~/.local/bin/nwg-dock-hyprland`, dane w
   `~/.local/share/nwg-dock-hyprland`. Pinowanie: prawy klik na ikonie
@@ -156,13 +177,14 @@ docs/              zrzuty do README
 | Gaps | `gaps_in = 6`, `gaps_out = 12` |
 | Zaokrąglenia | `rounding = 10` |
 | Blur | `size = 10`, `passes = 3`, `vibrancy = 0.25` |
-| Przezroczystość | nieaktywne `0.8`; kitty `0.65` (reguła `kitty-opacity`) |
-| Pasek | 34 px, `#1a1917`, tekst `#dad9d7`, akcent `#c14a42` |
-| Dock | nwg-dock-hyprland, autohide, ikony 40 px, tło `rgba(26,25,23,0.88)` |
+| Blur warstw | Waybar, wofi, dunst i dock (`hl.layer_rule`) |
+| Przezroczystość | Waybar `0.70`, wofi `0.74`, dock `#box` `0.74`, dunst `18%`; nieaktywne okna `0.8`, kitty `0.65` |
+| Pasek | 34 px, `rgba(26,25,23,0.70)`, tekst `#dad9d7`, akcent `#c14a42` |
+| Dock | nwg-dock-hyprland, autohide, ikony 40 px, tło `#box` `rgba(26,25,23,0.74)` |
 | Tray | moduł Waybar `tray`, ikony 16 px |
 | Headset | Waybar `custom/headset`, ikona słuchawek + `SŁUCH` + %, stany full/charging/discharging/low |
 | Terminal | kitty, JetBrainsMono Nerd Font Mono 11.5, padding 10 |
-| Prompt | `user@host ➜` (dynamiczny) |
+| Prompt | `╭─ ścieżka + git` / `╰─❯`; po prawej `user@host · HH:MM` |
 
 ## Skróty klawiszowe
 
