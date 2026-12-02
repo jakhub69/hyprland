@@ -62,6 +62,8 @@ sudo dnf install -y \
     hyprshutdown hyprpolkitagent hyprpicker hyprsunset hyprland-guiutils \
     xdg-desktop-portal-hyprland \
     waybar kitty fish playerctl \
+    nemo nemo-fileroller imv loupe mpv gnome-text-editor \
+    gvfs gvfs-mtp gvfs-smb udisks2 ntfs-3g \
     grim slurp wl-clipboard cliphist wofi jq dunst ddcutil swappy curl unzip \
     pavucontrol wf-recorder swayosd libnotify \
     xdg-desktop-portal xdg-desktop-portal-gtk \
@@ -108,7 +110,7 @@ chmod +x "$HOME/.config/fish/greeting.py"
 # Domyślne przypięte aplikacje w docku — tylko gdy nie ma własnej listy
 if [[ ! -f "$HOME/.cache/nwg-dock-pinned" ]]; then
     install -Dm644 "$SRC/config/nwg-dock-hyprland/pinned" "$HOME/.cache/nwg-dock-pinned"
-    info "     dock: domyślnie przypięte kitty, Firefox, Dolphin"
+    info "     dock: domyślnie przypięte kitty, Firefox, Nemo"
 fi
 
 # fumon (uwsm): opóźnij sprawdzanie failed units, żeby nie zgłaszał

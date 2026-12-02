@@ -12,7 +12,7 @@ h() { printf '\n\033[1;33m%s\033[0m\n' "$1"; }
     k "SUPER + Return"          "terminal (kitty)"
     k "SUPER + R"               "launcher (wofi, lista aplikacji)"
     k "SUPER + D"               "dock — pokaż/ukryj"
-    k "SUPER + E"               "pliki (dolphin)"
+    k "SUPER + E"               "pliki (Nemo)"
     k "SUPER + B"               "przeglądarka (firefox)"
     k "SUPER + K"               "ta ściągawka"
     k "SUPER + W"               "menu tapet (losowa / wybór z folderu)"

@@ -22,13 +22,45 @@ command -v pacman >/dev/null || die "Brak pacman."
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP="$HOME/.config/backup-hyprland-arch-$(date +%Y%m%d-%H%M%S)"
 
+# yay musi być przed pakietami z AUR (i przed dotfiles).
+install_yay() {
+    if command -v yay >/dev/null 2>&1; then
+        info "     yay już jest — pomijam"
+        return 0
+    fi
+
+    info "     yay nie znaleziony — instaluję z AUR"
+    sudo pacman -S --needed --noconfirm base-devel git go \
+        || { warn "Nie udało się doinstalować base-devel/git/go"; return 1; }
+
+    local tmp
+    tmp="$(mktemp -d)"
+    if ! git clone --depth=1 https://aur.archlinux.org/yay.git "$tmp/yay"; then
+        warn "Nie udało się sklonować yay z AUR"
+        rm -rf "$tmp"
+        return 1
+    fi
+
+    if ! (cd "$tmp/yay" && makepkg -si --noconfirm); then
+        warn "Budowa/instalacja yay nie udała się"
+        rm -rf "$tmp"
+        return 1
+    fi
+
+    rm -rf "$tmp"
+    command -v yay >/dev/null 2>&1
+}
+
 # ------------------------------------------------------------
-info "1/6  Instaluję pakiety (oficjalne + AUR)"
+info "1/6  Instaluję yay i pakiety (oficjalne + AUR)"
 # ------------------------------------------------------------
+install_yay || warn "yay niedostępny — pakiety AUR będą wymagały ręcznej instalacji"
 packages=(
     hyprland hyprpaper hyprlock hypridle hyprsunset hyprpicker hyprpolkitagent
     xdg-desktop-portal-hyprland xdg-desktop-portal xdg-desktop-portal-gtk
-    waybar nwg-dock-hyprland kitty fish playerctl dolphin firefox headsetcontrol
+    waybar nwg-dock-hyprland kitty fish playerctl firefox headsetcontrol
+    nemo nemo-fileroller imv loupe mpv gnome-text-editor
+    gvfs gvfs-mtp gvfs-smb udisks2 ntfs-3g
     grim slurp wl-clipboard cliphist wofi jq dunst ddcutil
     pavucontrol wf-recorder swappy libnotify
     networkmanager network-manager-applet polkit
@@ -88,7 +120,7 @@ chmod +x "$HOME/.config/fish/greeting.py"
 # Domyślne przypięte aplikacje w docku — tylko gdy nie ma własnej listy
 if [[ ! -f "$HOME/.cache/nwg-dock-pinned" ]]; then
     install -Dm644 "$SRC/config/nwg-dock-hyprland/pinned" "$HOME/.cache/nwg-dock-pinned"
-    info "     dock: domyślnie przypięte kitty, Firefox, Dolphin"
+    info "     dock: domyślnie przypięte kitty, Firefox, Nemo"
 fi
 
 # fumon (uwsm): opóźnij sprawdzanie failed units, żeby nie zgłaszał

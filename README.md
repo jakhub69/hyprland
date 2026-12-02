@@ -26,6 +26,8 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
 - **bateria headsetu** w Waybar (`headsetcontrol`): ikona słuchawek + podpis
   `SŁUCH` + procent, stany ładowanie / naładowana / rozładowywanie,
   powiadomienia od 30% w dół
+- podstawowe aplikacje: **Nemo** (+fileroller), **imv**, **Loupe**, **mpv**,
+  **GNOME Text Editor** oraz `gvfs`/`udisks2`/`ntfs-3g` do podpinania dysków
 - skróty: `SUPER+D` (dock), `SUPER+K` (ściągawka), `SUPER+SHIFT+I` (diagnostyka)
 - instalatory Fedora / Arch, backup configów i rollback
 
@@ -66,15 +68,17 @@ cd ~/hyprland-setup
 ./install-arch.sh
 ```
 
-Instalator używa `pacman` + AUR (`yay`/`paru`) m.in. dla `hyprshutdown`,
-`hyprland-guiutils` i `swayosd`. Dock pochodzi z `extra`
-(`nwg-dock-hyprland` 0.4.11). Wymaga Hyprland 0.57+.
+Instalator najpierw instaluje **yay**, jeśli go nie ma (buduje z AUR:
+`base-devel`, `git`, `go`), a dopiero potem pakiety i dotfiles. Pakiety
+z AUR to m.in. `hyprshutdown`, `hyprland-guiutils` i `swayosd`. Dock
+pochodzi z `extra` (`nwg-dock-hyprland` 0.4.11). Wymaga Hyprland 0.57+.
 
 Oba instalatory:
 
 - robią backup do `~/.config/backup-hyprland-*`,
 - kopiują konfiguracje i nadają prawa skryptom,
 - instalują dock (Fedora: gotowa binarka 0.4.11; Arch: pakiet z `extra`),
+- instalują Nemo, imv, Loupe, mpv, GNOME Text Editor, gvfs/udisks2/ntfs-3g,
 - instalują czcionkę JetBrainsMono Nerd Font,
 - wyłączają wklejanie middle-click w GTK/Firefox,
 - sprawdzają konfigurację Hyprlanda.
@@ -113,7 +117,7 @@ docs/              zrzuty do README
   przez `-o`); binarka w `~/.local/bin/nwg-dock-hyprland`, dane w
   `~/.local/share/nwg-dock-hyprland`. Pinowanie: prawy klik na ikonie
   działającej aplikacji → *Pin*; prawy klik na przypiętej → *Unpin*. Lista:
-  `~/.cache/nwg-dock-pinned` (domyślnie kitty, Firefox, Dolphin).
+  `~/.cache/nwg-dock-pinned` (domyślnie kitty, Firefox, Nemo).
   `SUPER + D` pokazuje/ukrywa dock.
 - **Headset:** `config/waybar/scripts/headset.sh` — `headsetcontrol -b -o json`
   i moduł `custom/headset`; klasy CSS: `full`, `charging`, `discharging`, `low`.
@@ -158,7 +162,7 @@ docs/              zrzuty do README
 | `SUPER + Return` | terminal (kitty) |
 | `SUPER + R` | launcher (wofi, pełna lista aplikacji) |
 | `SUPER + D` | dock — pokaż/ukryj |
-| `SUPER + E` | pliki (dolphin) |
+| `SUPER + E` | pliki (Nemo) |
 | `SUPER + B` | przeglądarka (firefox) |
 | `SUPER + K` | ściągawka skrótów |
 | `SUPER + W` | menu tapet |

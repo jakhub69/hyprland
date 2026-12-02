@@ -13,7 +13,7 @@
 local mainMod  = "SUPER"
 local terminal = "kitty"
 local menu     = "~/.config/hypr/scripts/launcher.sh"
-local fileMgr  = "dolphin"
+local fileMgr  = "nemo"
 local browser  = "firefox"
 
 -------------------------------
