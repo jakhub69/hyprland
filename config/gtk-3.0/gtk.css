@@ -61,10 +61,17 @@ menubar,
 .view,
 iconview,
 treeview.view {
-    background-color: #22201e;
+    background-color: transparent;
     color: #dad9d7;
 }
 
+
+/* Prostokąt zaznaczania (rubber band) — bez tego jest opaque i zasłania ikony */
+.rubberband {
+    background-color: rgba(179, 85, 74, 0.22);
+    background-image: none;
+    border: 1px solid #b3554a;
+}
 /* Wyraźne zaznaczenie w Nemo (ikony i lista) — musi być po .view,
    inaczej reguła .view nadpisuje tło :selected. */
 .view:selected,
