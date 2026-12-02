@@ -144,11 +144,17 @@ for v in 3.0 4.0; do
     fi
 done
 
-for p in "$HOME"/.mozilla/firefox/*/; do
-    [[ -d "$p" ]] || continue
-    touch "$p/user.js"
-    grep -q 'middlemouse.paste' "$p/user.js" 2>/dev/null || \
-        echo 'user_pref("middlemouse.paste", false);' >> "$p/user.js"
+# Firefox: profil może być w ~/.mozilla/firefox (starsze wersje),
+# w $XDG_CONFIG_HOME/mozilla/firefox (obecne) albo w Flatpaku.
+for root in "$HOME/.mozilla/firefox" \
+            "${XDG_CONFIG_HOME:-$HOME/.config}/mozilla/firefox" \
+            "$HOME/.var/app/org.mozilla.firefox/.mozilla/firefox"; do
+    for p in "$root"/*/; do
+        [[ -f "$p/prefs.js" || -f "$p/times.json" ]] || continue
+        touch "$p/user.js"
+        grep -q 'middlemouse.paste' "$p/user.js" 2>/dev/null || \
+            echo 'user_pref("middlemouse.paste", false);' >> "$p/user.js"
+    done
 done
 
 # ------------------------------------------------------------
