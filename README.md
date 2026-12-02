@@ -140,6 +140,9 @@ docs/              zrzuty do README
   także „pokaż w folderze” z przeglądarek), File Roller (archiwa),
   GNOME Text Editor (tekst). Uruchom ponownie ten skrypt po zmianie
   preferencji.
+- **Prompt fish:** `config/fish/functions/fish_prompt.fish` — pełna ścieżka,
+  gałąź git i znacznik zmian; prawy prompt pokazuje `user@host · godzina`.
+  Kolory w `config/fish/config.fish`.
 - **Diagnostyka:** `config/hypr/scripts/doctor.sh` (`SUPER+SHIFT+I`).
 
 ## Domyślny wygląd
