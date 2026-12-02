@@ -11,7 +11,7 @@ LATEST="$(ls -dt "$HOME"/.config/backup-hyprland-* 2>/dev/null | head -1 || true
 
 if [[ -n "${LATEST:-}" ]]; then
     info "Przywracam konfiguracje z: $LATEST"
-    for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland; do
+    for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland gtk-3.0 gtk-4.0; do
         if [[ -e "$LATEST/$d" ]]; then
             rm -rf "$HOME/.config/$d"
             cp -a "$LATEST/$d" "$HOME/.config/"
@@ -23,7 +23,7 @@ if [[ -n "${LATEST:-}" ]]; then
     done
 else
     warn "Nie znalazłem backupu — usuwam tylko konfiguracje Hyprlanda."
-    for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland; do
+    for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland gtk-3.0 gtk-4.0; do
         rm -rf "$HOME/.config/$d"
     done
 fi

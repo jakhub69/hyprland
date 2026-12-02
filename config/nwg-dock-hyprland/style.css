@@ -3,15 +3,19 @@
    tło #1a1917 · tekst #dad9d7 · akcent #c14a42
    ============================================================ */
 
+/* Tło rysujemy na #box — window w nwg-dock zostaje przezroczysty,
+   dzięki czemu działa blur warstwy w Hyprlandzie. */
 window {
-    background: rgba(26, 25, 23, 0.88);
-    border: 1px solid #2b2826;
-    border-bottom: none;
-    border-radius: 12px 12px 0 0;
+    background: transparent;
+    border: none;
     padding: 0;
 }
 
 #box {
+    background: rgba(26, 25, 23, 0.74);
+    border: 1px solid rgba(108, 66, 59, 0.60);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
     padding: 6px 10px;
 }
 

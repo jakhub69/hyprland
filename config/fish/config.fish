@@ -5,6 +5,10 @@
 # Lokalnie budowane narzędzia (hyprscreenshot, dock na Fedorze itd.)
 fish_add_path --prepend "$HOME/.local/bin"
 
+# Ciemny wariant Adwaita dla aplikacji GTK uruchamianych z terminala
+set -gx GTK_THEME Adwaita:dark
+set -gx QT_QPA_PLATFORMTHEME gtk3
+
 if status is-interactive
     # nie używaj domyślnego powitania fish
     set -g fish_greeting ""

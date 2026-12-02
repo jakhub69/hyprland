@@ -11,13 +11,13 @@
 
     notification_limit = 5
     indicate_hidden = yes
-    transparency = 0
+    transparency = 18
     separator_height = 1
     padding = 12
     horizontal_padding = 12
     text_icon_padding = 0
     frame_width = 2
-    frame_color = "#3b3736"
+    frame_color = "#6c423b"
     gap_size = 8
     separator_color = frame
     sort = yes
@@ -46,7 +46,7 @@
 
     title = Dunst
     class = Dunst
-    corner_radius = 0
+    corner_radius = 10
     force_xwayland = false
 
     mouse_left_click = close_current
@@ -69,5 +69,5 @@
 [urgency_critical]
     background = "#1a1917"
     foreground = "#d9705f"
-    frame_color = "#6c423b"
+    frame_color = "#d9705f"
     timeout = 0

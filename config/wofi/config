@@ -6,3 +6,7 @@ prompt=clipboard
 allow_markup=true
 no_actions=true
 insensitive=false
+show_icons=true
+allow_images=true
+image_size=24
+matching=fuzzy

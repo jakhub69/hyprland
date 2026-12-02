@@ -10,7 +10,7 @@
 
     "modules-left": ["custom/launcher", "custom/uptime", "custom/user"],
     "modules-center": ["hyprland/workspaces"],
-    "modules-right": ["mpris", "cpu", "memory", "custom/headset", "tray", "custom/notifications", "custom/power", "custom/date"],
+    "modules-right": ["mpris", "cpu", "memory", "custom/headset", "custom/updates", "tray", "custom/notifications", "custom/power", "custom/date"],
 
     "custom/launcher": {
         "format": "\uf013",
@@ -100,6 +100,16 @@
         "spacing": 8,
         "show-passive-items": true,
         "tooltip": true
+    },
+
+    "custom/updates": {
+        "exec": "~/.config/waybar/scripts/updates.sh",
+        "interval": 3600,
+        "return-type": "json",
+        "format": "\uf019 {}",
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "kitty --hold -e bash -lc 'checkupdates 2>/dev/null || pacman -Qu; echo; echo \"Aktualizacja: sudo pacman -Syu\"'"
     },
 
     "custom/notifications": {

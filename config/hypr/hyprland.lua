@@ -24,7 +24,9 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 -- Wayland dla popularnych toolkitów
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
+hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 hl.env("GDK_BACKEND", "wayland,x11")
+hl.env("GTK_THEME", "Adwaita:dark")
 hl.env("SDL_VIDEODRIVER", "wayland")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
@@ -259,7 +261,29 @@ hl.window_rule({
     size   = "1200 800",
 })
 
--- Dock: blur pod półprzezroczystym tłem (nwg-dock-hyprland)
+-- Blur dla warstw: Waybar, powiadomienia (dunst), launcher (wofi), dock
+hl.layer_rule({
+    name         = "waybar-blur",
+    match        = { namespace = "waybar" },
+    blur         = true,
+    blur_popups  = true,
+    ignore_alpha = 0.2,
+})
+
+hl.layer_rule({
+    name         = "dunst-blur",
+    match        = { namespace = "notifications" },
+    blur         = true,
+    ignore_alpha = 0.2,
+})
+
+hl.layer_rule({
+    name         = "wofi-blur",
+    match        = { namespace = "wofi" },
+    blur         = true,
+    ignore_alpha = 0.2,
+})
+
 hl.layer_rule({
     name         = "dock-blur",
     match        = { namespace = "nwg-dock" },
@@ -395,7 +419,7 @@ hl.on("hyprland.start", function()
     -- pozostałość po sesji Plasma: w Hyprlandzie nie jest potrzebna,
     -- a po wylogowaniu zostaje jako failed unit
     hl.exec_cmd("systemctl --user reset-failed plasma-kactivitymanagerd.service 2>/dev/null || true")
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP HYPRLAND_INSTANCE_SIGNATURE GTK_THEME QT_QPA_PLATFORMTHEME")
     -- pętla kończy się razem z Hyprlandem (hyprctl przestaje odpowiadać)
     hl.exec_cmd("while hyprctl version >/dev/null 2>&1; do waybar; sleep 1; done")
     hl.exec_cmd("~/.config/hypr/scripts/dock.sh")

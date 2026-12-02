@@ -17,7 +17,7 @@
 }
 
 window#waybar {
-    background: #1a1917;
+    background: rgba(26, 25, 23, 0.70);
     color: #dad9d7;
     border: none;
 }
@@ -37,6 +37,7 @@ window#waybar {
 #cpu,
 #memory,
 #custom-headset,
+#custom-updates,
 #tray,
 #custom-notifications,
 #custom-date {
@@ -57,6 +58,7 @@ window#waybar {
 #cpu,
 #memory,
 #custom-headset,
+#custom-updates,
 #tray,
 #custom-notifications,
 #custom-date {
@@ -129,6 +131,18 @@ window#waybar {
 
 #custom-headset.low {
     color: #d9705f;
+}
+
+#custom-updates {
+    color: #d6b36a;
+}
+
+#custom-updates.has-updates {
+    color: #d9705f;
+}
+
+#custom-updates.updated {
+    color: #8f8b86;
 }
 
 #cpu {

@@ -1,19 +1,28 @@
-window {
-    background-color: #1a1917;
-    border: 2px solid #6c423b;
-    border-radius: 0;
+#window {
+    background: rgba(26, 25, 23, 0.74);
+    background-image: none;
+    box-shadow: none;
+    border: 2px solid rgba(108, 66, 59, 0.90);
+    border-radius: 14px;
     color: #dad9d7;
     font-family: "JetBrainsMono Nerd Font";
     font-size: 13px;
 }
 
+#outer-box,
+#scroll,
+#inner-box {
+    background: transparent;
+}
+
 #input {
-    background-color: #1a1917;
+    background: rgba(0, 0, 0, 0.18);
+    background-image: none;
     color: #dad9d7;
     border: none;
-    border-bottom: 1px solid #2b2826;
-    border-radius: 0;
-    padding: 10px 12px;
+    border-bottom: 1px solid rgba(59, 55, 54, 0.80);
+    border-radius: 10px 10px 0 0;
+    padding: 12px 14px;
     margin: 0;
 }
 
@@ -22,21 +31,22 @@ window {
 }
 
 #inner-box {
-    margin: 6px;
+    margin: 8px;
 }
 
 #entry {
-    padding: 7px 10px;
-    border-radius: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: transparent;
 }
 
 #entry:selected {
-    background-color: #6c423b;
+    background-color: rgba(108, 66, 59, 0.88);
     color: #f2f0ec;
 }
 
 #entry:hover {
-    background-color: #2b2826;
+    background-color: rgba(218, 217, 215, 0.08);
 }
 
 #text {
@@ -45,4 +55,8 @@ window {
 
 #text:selected {
     color: #f2f0ec;
+}
+
+#entry image {
+    margin-right: 10px;
 }

@@ -1,0 +1,50 @@
+/* ============================================================
+   GTK4 / libadwaita — paleta „warm stone”
+   tło #1a1917 · tekst #dad9d7 · akcent #6c423b / #b3554a
+   ============================================================ */
+
+@define-color accent_color #b3554a;
+@define-color accent_bg_color #6c423b;
+@define-color accent_fg_color #f2f0ec;
+
+@define-color window_bg_color #1a1917;
+@define-color window_fg_color #dad9d7;
+@define-color view_bg_color #22201e;
+@define-color view_fg_color #dad9d7;
+
+@define-color headerbar_bg_color #1f1d1b;
+@define-color headerbar_fg_color #dad9d7;
+@define-color headerbar_border_color #3b3736;
+@define-color headerbar_backdrop_color #1a1917;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.36);
+
+@define-color popover_bg_color #242220;
+@define-color popover_fg_color #dad9d7;
+@define-color card_bg_color #242220;
+@define-color card_fg_color #dad9d7;
+@define-color dialog_bg_color #1f1d1b;
+@define-color dialog_fg_color #dad9d7;
+
+@define-color sidebar_bg_color #1f1d1b;
+@define-color sidebar_fg_color #dad9d7;
+@define-color sidebar_backdrop_color #1a1917;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.36);
+@define-color secondary_sidebar_bg_color #1a1917;
+@define-color secondary_sidebar_fg_color #dad9d7;
+
+@define-color success_color #8fbf6f;
+@define-color warning_color #d6b36a;
+@define-color error_color #d9705f;
+@define-color destructive_color #d9705f;
+
+@define-color success_bg_color #3d4a2f;
+@define-color success_fg_color #e8f0dc;
+@define-color warning_bg_color #4a3d28;
+@define-color warning_fg_color #f5ead2;
+@define-color error_bg_color #4a2a28;
+@define-color error_fg_color #f5d9d6;
+@define-color destructive_bg_color #6c423b;
+@define-color destructive_fg_color #f2f0ec;
+
+@define-color shade_color rgba(0, 0, 0, 0.36);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.40);

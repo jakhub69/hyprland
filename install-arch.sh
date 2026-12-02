@@ -61,7 +61,7 @@ packages=(
     waybar nwg-dock-hyprland kitty fish playerctl firefox headsetcontrol
     nemo nemo-fileroller imv loupe mpv gnome-text-editor
     gvfs gvfs-mtp gvfs-smb udisks2 ntfs-3g
-    grim slurp wl-clipboard cliphist wofi jq dunst ddcutil
+    grim slurp wl-clipboard cliphist wofi jq dunst ddcutil pacman-contrib
     pavucontrol wf-recorder swappy libnotify
     networkmanager network-manager-applet polkit
     pipewire pipewire-pulse wireplumber libpulse
@@ -97,7 +97,7 @@ fi
 info "2/6  Backup obecnych konfiguracji -> $BACKUP"
 # ------------------------------------------------------------
 mkdir -p "$BACKUP"
-for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland; do
+for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland gtk-3.0 gtk-4.0; do
     if [[ -e "$HOME/.config/$d" ]]; then
         cp -a "$HOME/.config/$d" "$BACKUP/"
         info "     zapisano ~/.config/$d"
@@ -108,7 +108,7 @@ done
 info "3/6  Kopiuję konfiguracje"
 # ------------------------------------------------------------
 mkdir -p "$HOME/.config"
-for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland; do
+for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland gtk-3.0 gtk-4.0; do
     rm -rf "$HOME/.config/$d"
     cp -a "$SRC/config/$d" "$HOME/.config/"
 done

@@ -87,7 +87,7 @@ info "3/6  Instaluję czcionkę JetBrainsMono Nerd Font"
 info "4/6  Backup obecnych konfiguracji -> $BACKUP"
 # ------------------------------------------------------------
 mkdir -p "$BACKUP"
-for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland; do
+for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland gtk-3.0 gtk-4.0; do
     if [[ -e "$HOME/.config/$d" ]]; then
         cp -a "$HOME/.config/$d" "$BACKUP/"
         info "     zapisano ~/.config/$d"
@@ -98,7 +98,7 @@ done
 info "5/6  Kopiuję konfiguracje"
 # ------------------------------------------------------------
 mkdir -p "$HOME/.config"
-for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland; do
+for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland gtk-3.0 gtk-4.0; do
     rm -rf "$HOME/.config/$d"
     cp -a "$SRC/config/$d" "$HOME/.config/"
 done

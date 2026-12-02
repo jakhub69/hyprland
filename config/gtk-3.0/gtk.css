@@ -1,0 +1,97 @@
+/* ============================================================
+   GTK3 — paleta „warm stone” dopasowana do Hyprlanda
+   tło #1a1917 · tekst #dad9d7 · akcent #6c423b / #b3554a
+   ============================================================ */
+
+@define-color theme_bg_color #1a1917;
+@define-color theme_fg_color #dad9d7;
+@define-color theme_base_color #22201e;
+@define-color theme_text_color #dad9d7;
+@define-color theme_selected_bg_color #6c423b;
+@define-color theme_selected_fg_color #f2f0ec;
+
+@define-color theme_unfocused_bg_color #1f1d1b;
+@define-color theme_unfocused_fg_color #8f8b86;
+@define-color theme_unfocused_base_color #22201e;
+@define-color theme_unfocused_text_color #8f8b86;
+@define-color theme_unfocused_selected_bg_color #5a3732;
+@define-color theme_unfocused_selected_fg_color #dad9d7;
+
+@define-color insensitive_bg_color #1f1d1b;
+@define-color insensitive_fg_color #7a7672;
+@define-color insensitive_base_color #22201e;
+@define-color borders #3b3736;
+@define-color unfocused_borders #2b2826;
+@define-color content_view_bg #22201e;
+
+@define-color warning_color #d6b36a;
+@define-color error_color #d9705f;
+@define-color success_color #8fbf6f;
+@define-color link_color #d6b36a;
+@define-color accent_color #b3554a;
+@define-color accent_bg_color #6c423b;
+@define-color accent_fg_color #f2f0ec;
+
+selection,
+*:selected {
+    background-color: #6c423b;
+    color: #f2f0ec;
+}
+
+headerbar,
+.titlebar {
+    background-image: none;
+    background-color: #1f1d1b;
+    color: #dad9d7;
+    border-bottom: 1px solid #3b3736;
+    box-shadow: none;
+}
+
+menubar,
+.menubar {
+    background-color: #1f1d1b;
+    color: #dad9d7;
+}
+
+.sidebar {
+    background-color: #1f1d1b;
+    color: #dad9d7;
+}
+
+.view,
+iconview,
+treeview.view {
+    background-color: #22201e;
+    color: #dad9d7;
+}
+
+menu,
+.menu,
+popover,
+popover.background {
+    background-color: #242220;
+    color: #dad9d7;
+}
+
+tooltip {
+    background-color: #242220;
+    color: #dad9d7;
+    border: 1px solid #3b3736;
+}
+/* Nemo / Cinnamon — własne nazwy widgetów */
+NemoWindow,
+NemoWindow.background,
+.nemo-window,
+.nemo-window.background {
+    background-color: #1a1917;
+    color: #dad9d7;
+}
+
+toolbar,
+.primary-toolbar,
+.toolbar {
+    background-image: none;
+    background-color: #1f1d1b;
+    color: #dad9d7;
+    border-bottom: 1px solid #3b3736;
+}
