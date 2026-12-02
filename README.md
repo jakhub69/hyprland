@@ -326,6 +326,10 @@ hyprctl monitors         # stan monitorów
   `~/.local/lib64/libhyprtoolkit.so.7` (systemowy 0.7.0 nie ma
   `Screencopy`). Przeinstaluj `./scripts/install-hyprscreenshot.sh`;
   sprawdź `ldd ~/.local/bin/hyprscreenshot | grep hyprtoolkit`.
+- „Krzaczki” (□) w nickach/tekstach CJK w Steam: Arch nie ma czcionek
+  CJK domyślnie. Doinstaluj `noto-fonts-cjk` (albo `wqy-zenhei`, jeśli
+  chodzi tylko o chiński) i zrestartuj Steam — wtedy fontconfig w
+  kontenerze Steam zobaczy nowe czcionki.
 - Brakujące pakiety AUR (Arch): `hyprshutdown`, `hyprland-guiutils`, `swayosd`.
 
 ## Rollback
