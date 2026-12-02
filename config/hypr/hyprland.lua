@@ -413,8 +413,4 @@ hl.on("hyprland.start", function()
     -- historia schowka
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
-
-    -- strażnik PRIMARY: middle-click nie ma czego wkleić,
-    -- ale sam przycisk (linki, autoscroll, gry) działa normalnie
-    hl.exec_cmd("while hyprctl version >/dev/null 2>&1; do wl-paste --primary --watch ~/.config/hypr/scripts/clear-primary.sh; sleep 1; done")
 end)

@@ -80,7 +80,8 @@ Oba instalatory:
 - instalują dock (Fedora: gotowa binarka 0.4.11; Arch: pakiet z `extra`),
 - instalują Nemo, imv, Loupe, mpv, GNOME Text Editor, gvfs/udisks2/ntfs-3g,
 - instalują czcionkę JetBrainsMono Nerd Font,
-- wyłączają wklejanie middle-click w GTK/Firefox,
+- wyłączają wklejanie middle-click w GTK/Firefox (`gsettings`/`user.js`;
+  PRIMARY nie jest czyszczony, bo to psuło zaznaczanie tekstu),
 - sprawdzają konfigurację Hyprlanda.
 
 Po instalacji wyloguj się i wybierz sesję **Hyprland** w swoim display
