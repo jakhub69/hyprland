@@ -382,6 +382,7 @@ a reguły `workspace` przypisują okna:
 | Vesktop | 6 |
 | Spotify | 2 |
 | Steam | 3 |
+| OpenMouse Desktop | bieżący |
 
 Dostosuj skrypt i reguły do swoich aplikacji.
 
