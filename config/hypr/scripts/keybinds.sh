@@ -5,6 +5,17 @@ set -euo pipefail
 k() { printf '  \033[36m%-26s\033[0m %s\n' "$1" "$2"; }
 h() { printf '\n\033[1;33m%s\033[0m\n' "$1"; }
 
+page() {
+    if command -v less >/dev/null 2>&1; then
+        less -R
+    elif command -v more >/dev/null 2>&1; then
+        # more nie obsługuje ANSI — zdejmujemy kolory, żeby nie było śmieci.
+        sed -E 's/\x1B\[[0-9;]*[mK]//g' | more
+    else
+        cat
+    fi
+}
+
 {
     printf '\033[1mSkróty klawiszowe · Hyprland\033[0m  \033[2m(q — zamknij, / — szukaj)\033[0m\n'
 
@@ -70,4 +81,4 @@ h() { printf '\n\033[1;33m%s\033[0m\n' "$1"; }
     k "SUPER + SHIFT + R"       "nagrywanie: start/stop"
 
     printf '\n\033[2mŚciągawka: ~/.config/hypr/scripts/keybinds.sh\033[0m\n'
-} | less -R
+} | page

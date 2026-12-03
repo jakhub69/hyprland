@@ -61,7 +61,7 @@ packages=(
     waybar nwg-dock-hyprland kitty fish playerctl firefox headsetcontrol
     nemo nemo-fileroller imv loupe mpv gnome-text-editor
     gvfs gvfs-mtp gvfs-smb udisks2 ntfs-3g
-    grim slurp wl-clipboard cliphist wofi jq dunst ddcutil pacman-contrib
+    grim slurp wl-clipboard cliphist wofi jq dunst ddcutil pacman-contrib less
     pavucontrol wf-recorder swappy libnotify
     networkmanager network-manager-applet polkit
     pipewire pipewire-pulse wireplumber libpulse
