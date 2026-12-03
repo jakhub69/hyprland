@@ -109,7 +109,7 @@
         "format": "\uf019 {}",
         "hide-empty-text": true,
         "tooltip": true,
-        "on-click": "kitty --hold -e bash -lc 'checkupdates 2>/dev/null || pacman -Qu; echo; echo \"Aktualizacja: sudo pacman -Syu\"'"
+        "on-click": "kitty --hold -e bash -lc '~/.config/waybar/scripts/updates.sh list; echo; echo \"Aktualizacja: sudo pacman -Syu\"'"
     },
 
     "custom/notifications": {

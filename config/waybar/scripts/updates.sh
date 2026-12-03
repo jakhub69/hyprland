@@ -29,6 +29,16 @@ fi
 
 count=${#pkgs[@]}
 
+# Tryb tekstowy dla on-click: świeża lista pakietów zamiast JSON.
+if [[ "${1:-}" == "list" ]]; then
+    if (( count == 0 )); then
+        echo "Brak aktualizacji"
+    else
+        printf '%s\n' "${pkgs[@]}"
+    fi
+    exit 0
+fi
+
 if (( count == 0 )); then
     jq -cn '{text:"", tooltip:"Brak aktualizacji", class:"updated"}'
     exit 0
