@@ -237,6 +237,13 @@ hl.window_rule({
     workspace = "3 silent",
 })
 
+-- OpenMouse nie ustawia klasy okna — dopasowujemy po tytule.
+hl.window_rule({
+    name  = "openmouse-workspace",
+    match = { title = "^(OpenMouse Desktop)$" },
+    workspace = "9 silent",
+})
+
 -- Okno ściągawki skrótów
 hl.window_rule({
     name  = "keybinds-window",
