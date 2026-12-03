@@ -37,6 +37,9 @@ hl.env("NVD_BACKEND", "direct")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 hl.env("GBM_BACKEND", "nvidia-drm")
 
+-- Pogoda w Waybarze (wttr.in). Zostaw zakomentowane dla auto po IP.
+-- hl.env("WEATHER_LOCATION", "Wrocław")
+
 -------------------------------
 --  MONITORY
 -------------------------------
@@ -298,7 +301,7 @@ hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q",      hl.dsp.window.close())
 hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd(fileMgr))
 hl.bind(mainMod .. " + B",      hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + R",      hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + R",      hl.dsp.exec_cmd(menu)) -- command palette
 hl.bind(mainMod .. " + L",      hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("hyprshutdown"))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("~/.config/hypr/scripts/power.sh"))
@@ -309,6 +312,9 @@ hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("pavucontrol"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("nm-connection-editor"))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("~/.config/hypr/scripts/record.sh"))
+hl.bind(mainMod .. " + SHIFT + O", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh ocr"))
+hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("~/.config/hypr/scripts/calendar.sh"))
+hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("~/.config/hypr/scripts/notifications-center.sh"))
 hl.bind(mainMod .. " + SHIFT + I", hl.dsp.exec_cmd("kitty --hold -e ~/.config/hypr/scripts/doctor.sh"))
 hl.bind(mainMod .. " + K", hl.dsp.exec_cmd("kitty --class keybinds --title 'Skróty klawiszowe' -e ~/.config/hypr/scripts/keybinds.sh"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper.sh menu"))

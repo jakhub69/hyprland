@@ -12,12 +12,13 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
 ## Funkcje
 
 - Hyprland **0.57+** z konfiguracją Lua (`hyprland.lua`)
-- Waybar: rzymskie workspace'y, MPRIS, CPU/RAM, tray, powiadomienia, data,
-  dostępne aktualizacje pacmana
+- Waybar: rzymskie workspace'y, MPRIS, CPU/RAM, pogoda, wskaźnik
+  nagrywania, tray, powiadomienia, data, dostępne aktualizacje pacmana
 - dock **nwg-dock-hyprland**: wysuwa się po najechaniu na dolną krawędź,
   pinowanie aplikacji (prawy przycisk) i launcher
-- wofi: launcher aplikacji, historia schowka, menu zasilania i tapet;
-  ikony aplikacji, przezroczystość i blur
+- wofi: launcher aplikacji, **command palette** z prefiksami, historia
+  schowka z podglądem obrazów, kalendarz, pogoda, centrum powiadomień,
+  menu zasilania i tapet; ikony aplikacji, przezroczystość i blur
 - blur + przezroczystość: nieaktywne okna, terminal oraz warstwy Waybar,
   wofi, dunst i dock
 - spójny ciemny motyw **GTK3/GTK4** („warm stone”) dopasowany do palety
@@ -25,7 +26,8 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
 - tapety z folderu, losowa rotacja i menu wyboru
 - OSD głośności (SwayOSD), jasność DDC/CI, filtr nocny (hyprsunset)
 - blokada i wygaszanie z warunkami: dźwięk, mikrofon, fullscreen
-- zrzuty ekranu (grim + swappy) i nagrywanie (wf-recorder)
+- zrzuty ekranu (grim + swappy), OCR zaznaczonego obszaru (tesseract)
+  i nagrywanie (wf-recorder) z wyborem monitora/regionu oraz audio
 - **hyprscreenshot** pod `SUPER+SHIFT+S`: zaznaczanie obszaru, adnotacje,
   kopiuj/zapisz (hyprtoolkit)
 - **bateria headsetu** w Waybar (`headsetcontrol`): ikona słuchawek + podpis
@@ -52,6 +54,11 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
   aktualizacji; bez niego `updates.sh` robi świeży sync do bazy tymczasowej
   przez `fakeroot` (bez ruszania systemowej bazy pacmana)
 - `fakeroot` — wymagany przez ten fallback (jest w `base-devel`)
+- `tesseract` + dane językowe (`tesseract-data-pol`/`tesseract-data-eng`
+  na Archu; `tesseract-langpack-pol`/`tesseract-langpack-eng` na Fedorze) —
+  opcjonalnie, tylko dla OCR
+- `wtype` — opcjonalnie; bez niego emoji z command palette trafia do schowka
+  zamiast być wpisywane w aktywne okno
 
 ## Instalacja
 
@@ -103,7 +110,7 @@ managerze.
 ```
 config/hypr/       hyprland.lua, hyprpaper, hyprlock, hypridle,
                    hyprsunset, scripts/
-config/waybar/     config.jsonc, style.css, scripts/
+config/waybar/     config.jsonc, style.css, scripts/ (updates, headset, weather)
 config/kitty/      kitty.conf
 config/fish/       powitanie, prompt, dinosaur.txt
 config/wofi/       launcher i menu (ikony, przezroczystość, blur)
@@ -139,6 +146,40 @@ docs/              zrzuty do README
   do tymczasowej bazy (`fakeroot` + `pacman -Sy --dbpath`) i porównuje
   przez `pacman -Qu --dbpath`. Dzięki temu nie trzeba ręcznie robić `-Sy`.
   Klik otwiera listę pakietów w kitty; przy zerze moduł jest ukryty.
+- **Command palette:** `~/.config/hypr/scripts/launcher.sh` pod `SUPER + R`.
+  Prefiksy: `= wyrażenie` (kalkulator), `? fraza` (sieć), `/ nazwa`
+  (pliki), `> komenda`, `: emoji`, `@` schowek, `#` okna, `!` OCR.
+  Puste pole pokazuje listę akcji: aplikacje, pliki, schowek, okna,
+  zrzut/OCR, nagrywanie, kalendarz, pogoda, powiadomienia, tapeta, zasilanie.
+- **Schowek:** `~/.config/hypr/scripts/clipboard.sh` (`SUPER + SHIFT + V`).
+  Wpisy tekstowe pokazują początek tekstu, obrazy — miniaturkę w wofi.
+  Cache miniatur: `~/.cache/hypr/clipboard`; limit wpisów:
+  `CLIPBOARD_LIMIT` (domyślnie 80).
+- **Kalendarz i pogoda:** klik w datę w Waybarze otwiera
+  `calendar.sh` (`cal -3`). Moduł `custom/weather` używa `wttr.in` i cache
+  w `~/.cache/hypr/weather-*.json`; lokalizacja: `WEATHER_LOCATION`
+  (domyślnie auto po IP), TTL: `WEATHER_TTL` (domyślnie 900 s).
+  Klik w pogodę otwiera pełną prognozę w kitty.
+  Aby ustawić miasto, wpisz je do `~/.config/hypr/weather-location`
+  (jedna linia, np. `Gliwice`). Alternatywnie ustaw env
+  `WEATHER_LOCATION`, ale w już działającej sesji Waybar może dziedziczyć
+  stare środowisko z pętli autostartu — plik jest pewniejszy.
+  Po zmianie: `pkill -x waybar` (albo poczekaj na interval).
+  Do testu: `WEATHER_LOCATION=Gliwice weather.sh`.
+  Cache jest osobny dla każdej lokalizacji, więc zmiana miasta od razu
+  pobiera nowe dane (stare pliki `weather-*.json` można usunąć).
+- **Centrum powiadomień:** `notifications-center.sh` pod
+  `SUPER + SHIFT + M` oraz klik w ikonę dzwonka. Historia Dunsta,
+  wstrzymanie/wznowienie, czyszczenie, zamykanie i kopiowanie wpisu.
+  PPM na dzwonku zamyka wszystkie, MPM przełącza pauzę.
+- **Nagrywanie:** `record.sh` pod `SUPER + SHIFT + R` — menu wyboru
+  monitora/regionu i audio (system/mikrofon/brak), stop przez drugie
+  naciśnięcie lub klik we wskaźnik `REC` w Waybarze. PPM na wskaźniku
+  wstrzymuje/wznawia proces. Pliki: `~/Videos/Screencasts`; FPS:
+  `REC_FPS` (domyślnie 60).
+- **OCR:** `screenshot.sh ocr` (`SUPER + SHIFT + O`) — zaznacz obszar,
+  `tesseract` rozpozna tekst i skopiuje go do schowka. Języki:
+  `OCR_LANG` (domyślnie `pol+eng`, z fallbackiem na `eng`).
 - **Dock:** `config/hypr/scripts/dock.sh` (pozycja, rozmiar ikon, monitor
   przez `-o`); binarka w `~/.local/bin/nwg-dock-hyprland`, dane w
   `~/.local/share/nwg-dock-hyprland`. Pinowanie: prawy klik na ikonie
@@ -195,17 +236,20 @@ docs/              zrzuty do README
 | Skrót | Akcja |
 |---|---|
 | `SUPER + Return` | terminal (kitty) |
-| `SUPER + R` | launcher (wofi, pełna lista aplikacji) |
+| `SUPER + R` | command palette (aplikacje + prefiksy `= ? / > : @ # !`) |
 | `SUPER + D` | dock — pokaż/ukryj |
 | `SUPER + E` | pliki (Nemo) |
 | `SUPER + B` | przeglądarka (firefox) |
 | `SUPER + K` | ściągawka skrótów |
 | `SUPER + W` | menu tapet |
-| `SUPER + SHIFT + V` | historia schowka |
+| `SUPER + SHIFT + V` | historia schowka (podgląd obrazów) |
 | `SUPER + SHIFT + A` | panel audio (pavucontrol) |
 | `SUPER + SHIFT + N` | panel sieci (nm-connection-editor) |
 | `SUPER + SHIFT + C` | color picker (hyprpicker) |
-| `SUPER + SHIFT + R` | nagrywanie start/stop |
+| `SUPER + SHIFT + R` | nagrywanie: menu / stop |
+| `SUPER + SHIFT + O` | OCR zaznaczonego obszaru (do schowka) |
+| `SUPER + SHIFT + D` | kalendarz |
+| `SUPER + SHIFT + M` | centrum powiadomień |
 | `SUPER + SHIFT + I` | doctor.sh |
 | `SUPER + L` | blokada |
 | `SUPER + Escape` | menu zasilania |

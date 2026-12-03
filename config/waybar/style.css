@@ -38,6 +38,8 @@ window#waybar {
 #memory,
 #custom-headset,
 #custom-updates,
+#custom-weather,
+#custom-recording,
 #tray,
 #custom-notifications,
 #custom-date {
@@ -59,6 +61,8 @@ window#waybar {
 #memory,
 #custom-headset,
 #custom-updates,
+#custom-weather,
+#custom-recording,
 #tray,
 #custom-notifications,
 #custom-date {
@@ -143,6 +147,18 @@ window#waybar {
 
 #custom-updates.updated {
     color: #8f8b86;
+}
+
+#custom-weather {
+    color: #d6b36a;
+}
+
+#custom-recording {
+    color: #d9705f;
+}
+
+#custom-recording.paused {
+    color: #e0a44a;
 }
 
 #cpu {

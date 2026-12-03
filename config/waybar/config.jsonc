@@ -10,7 +10,7 @@
 
     "modules-left": ["custom/launcher", "custom/uptime", "custom/user"],
     "modules-center": ["hyprland/workspaces"],
-    "modules-right": ["mpris", "cpu", "memory", "custom/headset", "custom/updates", "tray", "custom/notifications", "custom/power", "custom/date"],
+    "modules-right": ["mpris", "cpu", "memory", "custom/headset", "custom/updates", "custom/weather", "custom/recording", "tray", "custom/notifications", "custom/power", "custom/date"],
 
     "custom/launcher": {
         "format": "\uf013",
@@ -112,12 +112,35 @@
         "on-click": "kitty --hold -e bash -lc '~/.config/waybar/scripts/updates.sh list; echo; echo \"Aktualizacja: sudo pacman -Syu\"'"
     },
 
+    "custom/weather": {
+        "exec": "~/.config/waybar/scripts/weather.sh",
+        "interval": 900,
+        "return-type": "json",
+        "format": "{text}",
+        "tooltip": true,
+        "hide-empty-text": true,
+        "on-click": "~/.config/waybar/scripts/weather.sh full"
+    },
+
+    "custom/recording": {
+        "exec": "~/.config/hypr/scripts/record.sh status",
+        "interval": 1,
+        "return-type": "json",
+        "format": "{text}",
+        "tooltip": true,
+        "hide-empty-text": true,
+        "on-click": "~/.config/hypr/scripts/record.sh stop",
+        "on-click-right": "~/.config/hypr/scripts/record.sh toggle-pause"
+    },
+
     "custom/notifications": {
         "exec": "~/.config/waybar/scripts/notifications.sh",
         "interval": 2,
         "format": "{}",
         "tooltip": false,
-        "on-click": "dunstctl history-pop"
+        "on-click": "~/.config/hypr/scripts/notifications-center.sh",
+        "on-click-right": "dunstctl close-all",
+        "on-click-middle": "dunstctl set-paused toggle"
     },
 
     "custom/power": {
@@ -130,6 +153,7 @@
         "exec": "~/.config/waybar/scripts/date.sh",
         "interval": 1,
         "format": "{}",
-        "tooltip": false
+        "tooltip": false,
+        "on-click": "~/.config/hypr/scripts/calendar.sh"
     }
 }

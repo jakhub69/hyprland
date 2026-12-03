@@ -65,7 +65,8 @@
 ## Entry points
 
 - `config/hypr/hyprland.lua` — env, monitors, appearance, rules, keybinds, autostart.
-- `config/waybar/{config.jsonc,style.css,scripts/}` — bar modules; `custom/updates`, `custom/date`, `custom/headset`.
+- `config/hypr/scripts/` — command palette (`launcher.sh`), clipboard z podglądem, nagrywanie (`record.sh`), OCR (`screenshot.sh ocr`), kalendarz i centrum powiadomień.
+- `config/waybar/{config.jsonc,style.css,scripts/}` — bar modules; `custom/updates`, `custom/date`, `custom/headset`, `custom/weather`, `custom/recording`.
 - `config/wofi/`, `config/nwg-dock-hyprland/`, `config/dunst/`, `config/gtk-3.0/`, `config/gtk-4.0/` — UI/theme.
 - `config/fish/{config.fish,functions/}` — prompt + theme env; `config/kitty/`.
 - `install-arch.sh` / `install.sh` / `uninstall.sh`; `scripts/{install-fonts,install-hyprscreenshot,set-defaults}.sh`.

@@ -65,6 +65,7 @@ sudo dnf install -y \
     nemo nemo-fileroller imv loupe mpv gnome-text-editor \
     gvfs gvfs-mtp gvfs-smb udisks2 ntfs-3g \
     grim slurp wl-clipboard cliphist wofi jq dunst ddcutil swappy curl unzip \
+    tesseract tesseract-langpack-pol tesseract-langpack-eng wtype \
     pavucontrol wf-recorder swayosd libnotify \
     xdg-desktop-portal xdg-desktop-portal-gtk \
     nm-connection-editor zstd
