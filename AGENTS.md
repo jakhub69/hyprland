@@ -69,4 +69,5 @@
 - `config/waybar/{config.jsonc,style.css,scripts/}` — bar modules; `custom/updates`, `custom/date`, `custom/headset`, `custom/weather`, `custom/recording`.
 - `config/wofi/`, `config/nwg-dock-hyprland/`, `config/dunst/`, `config/gtk-3.0/`, `config/gtk-4.0/` — UI/theme.
 - `config/fish/{config.fish,functions/}` — prompt + theme env; `config/kitty/`.
+- `config/fastfetch/{config.jsonc,helpers.lua,logo.png}` — fastfetch z logo (kitty graphics).
 - `install-arch.sh` / `install.sh` / `uninstall.sh`; `scripts/{install-fonts,install-hyprscreenshot,set-defaults}.sh`.

@@ -1,0 +1,135 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+
+    "general": {
+        "preload": {
+            "lua": "dofile('/home/jj/.config/fastfetch/helpers.lua')"
+        }
+    },
+
+    // Logo (kitty graphics protocol) — zdjęcie z poświatą w kolorze akcentu
+    // Zmiana zdjęcia: podmień plik ~/.config/fastfetch/logo.png
+    "logo": {
+        "type": "kitty",
+        "source": "/home/jj/.config/fastfetch/logo.png",
+        "width": 34,
+        "height": 24,
+        "preserveAspectRatio": true,
+        "padding": {
+            "top": 1,
+            "left": 2,
+            "right": 3
+        }
+    },
+
+    "display": {
+        "separator": "  ",
+        "key": {
+            "type": "both",
+            "width": 12
+        },
+        "color": {
+            "keys": "#b3554a",
+            "output": "#dad9d7",
+            "separator": "#4a4442"
+        },
+        "bar": {
+            "width": 9,
+            "char": {
+                "elapsed": "━",
+                "total": "─"
+            },
+            "border": null
+        },
+        "percent": {
+            "type": 3,
+            "width": 0,
+            "color": {
+                "green": "#8fbf6f",
+                "yellow": "#d6b36a",
+                "red": "#d9705f"
+            }
+        }
+    },
+
+    "modules": [
+        {
+            "type": "title",
+            "outputColor": null,
+            "format": "lua:local a = ...; return ff_gradient(a.userName .. '@' .. a.hostName, {'#b3554a', '#d97f6f', '#e8cf8a'}, true)"
+        },
+        {
+            "type": "custom",
+            "format": "lua:return ff_rule(30, {'#b3554a', '#3b3736'})"
+        },
+
+        {
+            "type": "custom",
+            "format": "{##b3554a}▸ {##e0bd7a}SYSTEM{#}"
+        },
+        "os",
+        "kernel",
+        "uptime",
+        "packages",
+        "shell",
+
+        {
+            "type": "custom",
+            "format": "{##b3554a}▸ {##e0bd7a}HARDWARE{#}"
+        },
+        {
+            "type": "cpu",
+            "temp": true,
+            "format": "{name} ({cores-physical}C/{cores-logical}T) @ {freq-max} · {temperature}"
+        },
+        {
+            "type": "gpu",
+            "hideType": true,
+            "temp": true
+        },
+        "memory",
+        "disk",
+        {
+            "type": "sound",
+            "format": "{volume-percentage}"
+        },
+
+        {
+            "type": "custom",
+            "format": "{##b3554a}▸ {##e0bd7a}SESSION{#}"
+        },
+        {
+            "type": "wm",
+            "key": "WM"
+        },
+        "terminal",
+        {
+            "type": "media",
+            "format": "{artist} {##4a4442}·{#} {title}"
+        },
+
+        {
+            "type": "custom",
+            "format": "{##b3554a}▸ {##e0bd7a}ONLINE{#}"
+        },
+        {
+            "type": "localip",
+            "key": "IP",
+            "compact": true,
+            "showLoop": false
+        },
+        {
+            "type": "weather",
+            "location": "Bytom",
+            "outputFormat": "%t+%C",
+            "format": "{result}"
+        },
+
+        "break",
+        {
+            "type": "colors",
+            "symbol": "background",
+            "paddingLeft": 2
+        }
+    ]
+}

@@ -58,7 +58,7 @@ install_yay || warn "yay niedostępny — pakiety AUR będą wymagały ręcznej 
 packages=(
     hyprland hyprpaper hyprlock hypridle hyprsunset hyprpicker hyprpolkitagent
     xdg-desktop-portal-hyprland xdg-desktop-portal xdg-desktop-portal-gtk
-    waybar nwg-dock-hyprland kitty fish playerctl firefox headsetcontrol
+    waybar nwg-dock-hyprland kitty fish playerctl fastfetch firefox headsetcontrol
     nemo nemo-fileroller imv loupe mpv gnome-text-editor
     gvfs gvfs-mtp gvfs-smb udisks2 ntfs-3g
     grim slurp wl-clipboard cliphist wofi jq dunst ddcutil pacman-contrib less
@@ -98,7 +98,7 @@ fi
 info "2/6  Backup obecnych konfiguracji -> $BACKUP"
 # ------------------------------------------------------------
 mkdir -p "$BACKUP"
-for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland gtk-3.0 gtk-4.0; do
+for d in hypr waybar kitty fish dunst wofi fastfetch swayosd swappy nwg-dock-hyprland gtk-3.0 gtk-4.0; do
     if [[ -e "$HOME/.config/$d" ]]; then
         cp -a "$HOME/.config/$d" "$BACKUP/"
         info "     zapisano ~/.config/$d"
@@ -109,7 +109,7 @@ done
 info "3/6  Kopiuję konfiguracje"
 # ------------------------------------------------------------
 mkdir -p "$HOME/.config"
-for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland gtk-3.0 gtk-4.0; do
+for d in hypr waybar kitty fish dunst wofi fastfetch swayosd swappy nwg-dock-hyprland gtk-3.0 gtk-4.0; do
     rm -rf "$HOME/.config/$d"
     cp -a "$SRC/config/$d" "$HOME/.config/"
 done

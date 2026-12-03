@@ -61,7 +61,7 @@ sudo dnf install -y \
     hyprland hyprpaper hyprlock hypridle \
     hyprshutdown hyprpolkitagent hyprpicker hyprsunset hyprland-guiutils \
     xdg-desktop-portal-hyprland \
-    waybar kitty fish playerctl \
+    waybar kitty fish playerctl fastfetch \
     nemo nemo-fileroller imv loupe mpv gnome-text-editor \
     gvfs gvfs-mtp gvfs-smb udisks2 ntfs-3g \
     grim slurp wl-clipboard cliphist wofi jq dunst ddcutil swappy curl unzip \
@@ -88,7 +88,7 @@ info "3/6  Instaluję czcionkę JetBrainsMono Nerd Font"
 info "4/6  Backup obecnych konfiguracji -> $BACKUP"
 # ------------------------------------------------------------
 mkdir -p "$BACKUP"
-for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland gtk-3.0 gtk-4.0; do
+for d in hypr waybar kitty fish dunst wofi fastfetch swayosd swappy nwg-dock-hyprland gtk-3.0 gtk-4.0; do
     if [[ -e "$HOME/.config/$d" ]]; then
         cp -a "$HOME/.config/$d" "$BACKUP/"
         info "     zapisano ~/.config/$d"
@@ -99,7 +99,7 @@ done
 info "5/6  Kopiuję konfiguracje"
 # ------------------------------------------------------------
 mkdir -p "$HOME/.config"
-for d in hypr waybar kitty fish dunst wofi swayosd swappy nwg-dock-hyprland gtk-3.0 gtk-4.0; do
+for d in hypr waybar kitty fish dunst wofi fastfetch swayosd swappy nwg-dock-hyprland gtk-3.0 gtk-4.0; do
     rm -rf "$HOME/.config/$d"
     cp -a "$SRC/config/$d" "$HOME/.config/"
 done

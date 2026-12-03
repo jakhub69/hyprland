@@ -35,6 +35,8 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
   powiadomienia od 30% w dół
 - podstawowe aplikacje: **Nemo** (+fileroller), **imv**, **Loupe**, **mpv**,
   **GNOME Text Editor** oraz `gvfs`/`udisks2`/`ntfs-3g` do podpinania dysków
+- **fastfetch**: config z logo PNG (kitty graphics), gradientowym tytułem,
+  separatorem i paletą „warm stone”; helpery Lua w `helpers.lua`
 - skróty: `SUPER+D` (dock), `SUPER+K` (ściągawka), `SUPER+SHIFT+I` (diagnostyka)
 - instalatory Fedora / Arch, backup configów i rollback
 
@@ -59,6 +61,8 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
   opcjonalnie, tylko dla OCR
 - `wtype` — opcjonalnie; bez niego emoji z command palette trafia do schowka
   zamiast być wpisywane w aktywne okno
+- `fastfetch` — instalowany przez oba instalatory; config i logo są w
+  `config/fastfetch/`
 
 ## Instalacja
 
@@ -97,6 +101,7 @@ Oba instalatory:
 - ustawiają domyślne aplikacje (`scripts/set-defaults.sh`),
 - instalują dock (Fedora: gotowa binarka 0.4.11; Arch: pakiet z `extra`),
 - instalują Nemo, imv, Loupe, mpv, GNOME Text Editor, gvfs/udisks2/ntfs-3g,
+- instalują fastfetch i kopiują jego config z logo,
 - instalują czcionkę JetBrainsMono Nerd Font,
 - wyłączają wklejanie middle-click w GTK/Firefox (`gsettings`/`user.js`;
   PRIMARY nie jest czyszczony, bo to psuło zaznaczanie tekstu),
@@ -112,6 +117,7 @@ config/hypr/       hyprland.lua, hyprpaper, hyprlock, hypridle,
                    hyprsunset, scripts/
 config/waybar/     config.jsonc, style.css, scripts/ (updates, headset, weather)
 config/kitty/      kitty.conf
+config/fastfetch/  config.jsonc, helpers.lua, logo.png
 config/fish/       powitanie, prompt, dinosaur.txt
 config/wofi/       launcher i menu (ikony, przezroczystość, blur)
 config/gtk-3.0/    motyw GTK3 „warm stone”
@@ -201,6 +207,12 @@ docs/              zrzuty do README
 - **OSD / audio:** SwayOSD, `pavucontrol`.
 - **Zrzuty / nagrywanie:** `config/hypr/scripts/screenshot.sh`, `record.sh`
   i `scripts/install-hyprscreenshot.sh`.
+- **Fastfetch:** `config/fastfetch/config.jsonc` + `helpers.lua`; logo
+  podmieniasz w `~/.config/fastfetch/logo.png`, a config wczytuje je przez
+  kitty graphics (`type = "kitty"`). Gradienty i linie rysuje `helpers.lua`.
+  Uruchom `fastfetch`, żeby zobaczyć efekt. Config ma absolutną ścieżkę
+  `preload` do `/home/jj/.config/fastfetch/helpers.lua` — na innym koncie
+  trzeba ją podmienić.
 - **Domyślne aplikacje:** `scripts/set-defaults.sh` ustawia w
   `~/.config/mimeapps.list`: Loupe (obrazy), mpv (wideo), Nemo (foldery,
   także „pokaż w folderze” z przeglądarek), File Roller (archiwa),
