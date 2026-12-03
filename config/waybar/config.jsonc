@@ -8,7 +8,7 @@
     "margin-left": 0,
     "margin-right": 0,
 
-    "modules-left": ["custom/launcher", "custom/uptime", "custom/user"],
+    "modules-left": ["custom/launcher", "custom/uptime", "custom/window"],
     "modules-center": ["hyprland/workspaces"],
     "modules-right": ["mpris", "cpu", "memory", "custom/headset", "custom/updates", "custom/weather", "custom/recording", "tray", "custom/notifications", "custom/power", "custom/date"],
 
@@ -25,11 +25,12 @@
         "tooltip": false
     },
 
-    "custom/user": {
-        "exec": "~/.config/waybar/scripts/user.sh",
-        "interval": "once",
+    "custom/window": {
+        "exec": "~/.config/waybar/scripts/window.sh",
+        "interval": 1,
         "format": "{}",
-        "tooltip": false
+        "tooltip": true,
+        "max-length": 60
     },
 
     "hyprland/workspaces": {

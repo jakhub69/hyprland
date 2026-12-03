@@ -12,8 +12,9 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
 ## Funkcje
 
 - Hyprland **0.57+** z konfiguracją Lua (`hyprland.lua`)
-- Waybar: rzymskie workspace'y, MPRIS, CPU/RAM, pogoda, wskaźnik
-  nagrywania, tray, powiadomienia, data, dostępne aktualizacje pacmana
+- Waybar: rzymskie workspace'y, **nazwa okna z focusem na danym monitorze**,
+  MPRIS, CPU/RAM, pogoda, wskaźnik nagrywania, tray, powiadomienia, data,
+  dostępne aktualizacje pacmana
 - dock **nwg-dock-hyprland**: wysuwa się po najechaniu na dolną krawędź,
   pinowanie aplikacji (prawy przycisk) i launcher
 - wofi: launcher aplikacji, **command palette** z prefiksami, historia
@@ -115,7 +116,7 @@ managerze.
 ```
 config/hypr/       hyprland.lua, hyprpaper, hyprlock, hypridle,
                    hyprsunset, scripts/
-config/waybar/     config.jsonc, style.css, scripts/ (updates, headset, weather)
+config/waybar/     config.jsonc, style.css, scripts/ (updates, headset, weather, window)
 config/kitty/      kitty.conf
 config/fastfetch/  config.jsonc, helpers.lua, logo.png
 config/fish/       powitanie, prompt, dinosaur.txt
@@ -207,6 +208,9 @@ docs/              zrzuty do README
 - **OSD / audio:** SwayOSD, `pavucontrol`.
 - **Zrzuty / nagrywanie:** `config/hypr/scripts/screenshot.sh`, `record.sh`
   i `scripts/install-hyprscreenshot.sh`.
+- **Nazwa okna w Waybar:** `config/waybar/scripts/window.sh` (`custom/window`)
+  pokazuje tytuł okna z focusem na monitorze, na którym jest pasek
+  (`WAYBAR_OUTPUT_NAME`); gdy monitor jest pusty, wyświetla `~`.
 - **Fastfetch:** `config/fastfetch/config.jsonc` + `helpers.lua`; logo
   podmieniasz w `~/.config/fastfetch/logo.png`, a config wczytuje je przez
   kitty graphics (`type = "kitty"`). Gradienty i linie rysuje `helpers.lua`.

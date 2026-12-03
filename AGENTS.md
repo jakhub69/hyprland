@@ -66,7 +66,7 @@
 
 - `config/hypr/hyprland.lua` — env, monitors, appearance, rules, keybinds, autostart.
 - `config/hypr/scripts/` — command palette (`launcher.sh`), clipboard z podglądem, nagrywanie (`record.sh`), OCR (`screenshot.sh ocr`), kalendarz i centrum powiadomień.
-- `config/waybar/{config.jsonc,style.css,scripts/}` — bar modules; `custom/updates`, `custom/date`, `custom/headset`, `custom/weather`, `custom/recording`.
+- `config/waybar/{config.jsonc,style.css,scripts/}` — bar modules; `custom/updates`, `custom/date`, `custom/headset`, `custom/weather`, `custom/recording`, `custom/window`.
 - `config/wofi/`, `config/nwg-dock-hyprland/`, `config/dunst/`, `config/gtk-3.0/`, `config/gtk-4.0/` — UI/theme.
 - `config/fish/{config.fish,functions/}` — prompt + theme env; `config/kitty/`.
 - `config/fastfetch/{config.jsonc,helpers.lua,logo.png}` — fastfetch z logo (kitty graphics).

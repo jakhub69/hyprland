@@ -32,7 +32,7 @@ window#waybar {
 
 #custom-launcher,
 #custom-uptime,
-#custom-user,
+#custom-window,
 #mpris,
 #cpu,
 #memory,
@@ -55,7 +55,7 @@ window#waybar {
 }
 
 #custom-uptime,
-#custom-user,
+#custom-window,
 #mpris,
 #cpu,
 #memory,
