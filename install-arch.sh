@@ -65,7 +65,7 @@ packages=(
     pavucontrol wf-recorder swappy libnotify
     networkmanager network-manager-applet polkit
     pipewire pipewire-pulse wireplumber libpulse
-    python curl unzip noto-fonts
+    python curl unzip noto-fonts fakeroot
     hyprshutdown hyprland-guiutils swayosd
 )
 

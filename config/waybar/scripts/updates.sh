@@ -1,13 +1,29 @@
 #!/usr/bin/env bash
 # Dostępne aktualizacje z oficjalnych repozytoriów Archa.
-# checkupdates (pacman-contrib) jest lepszy, bo nie wymaga -Sy,
-# ale gdy go nie ma, używamy pacman -Qu.
+# Najpierw próbuje checkupdates (pacman-contrib). Jeśli go nie ma,
+# robi to samo ręcznie: świeża baza sync w katalogu tymczasowym
+# (fakeroot + symlink do lokalnej bazy), bez ruszania systemowej bazy.
 set -uo pipefail
 
 pkgs=()
+
 if command -v checkupdates >/dev/null 2>&1; then
     mapfile -t pkgs < <(checkupdates 2>/dev/null)
+elif command -v fakeroot >/dev/null 2>&1 && command -v pacman >/dev/null 2>&1; then
+    dbdir="${XDG_CACHE_HOME:-$HOME/.cache}/waybar-updates-db"
+    dbpath="$(pacman-conf DBPath 2>/dev/null || echo /var/lib/pacman/)"
+
+    mkdir -p "$dbdir"
+    rm -f "$dbdir/db.lck"
+    ln -sfn "${dbpath%/}/local" "$dbdir/local"
+
+    # Sync tylko do tymczasowej bazy; systemowa /var/lib/pacman zostaje nietknięta.
+    fakeroot -- pacman -Sy --disable-sandbox-filesystem \
+        --dbpath "$dbdir" --logfile /dev/null >/dev/null 2>&1 || true
+
+    mapfile -t pkgs < <(pacman -Qu --dbpath "$dbdir" 2>/dev/null)
 else
+    # Ostateczny fallback: systemowa, potencjalnie nieświeża baza.
     mapfile -t pkgs < <(pacman -Qu 2>/dev/null)
 fi
 

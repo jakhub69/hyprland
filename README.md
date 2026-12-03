@@ -48,8 +48,10 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
   setupu nadal działa
 - `headsetcontrol` (Fedora: COPR `thesapd/headsetcontrol`; Arch: `extra`) —
   opcjonalnie, tylko dla modułu baterii headsetu
-- `pacman-contrib` (Arch, instalowany przez `install-arch.sh`) — daje
-  `checkupdates` dla modułu aktualizacji; bez niego skrypt używa `pacman -Qu`
+- `pacman-contrib` (Arch, opcjonalnie) — daje `checkupdates` dla modułu
+  aktualizacji; bez niego `updates.sh` robi świeży sync do bazy tymczasowej
+  przez `fakeroot` (bez ruszania systemowej bazy pacmana)
+- `fakeroot` — wymagany przez ten fallback (jest w `base-devel`)
 
 ## Instalacja
 
@@ -133,7 +135,9 @@ docs/              zrzuty do README
   `waybar`, `notifications` (dunst), `wofi` i `nwg-dock`; tła tych warstw
   muszą być półprzezroczyste.
 - **Aktualizacje:** `config/waybar/scripts/updates.sh` (moduł
-  `custom/updates`) używa `checkupdates`, a bez niego `pacman -Qu`.
+  `custom/updates`) używa `checkupdates`, a bez niego robi świeży sync
+  do tymczasowej bazy (`fakeroot` + `pacman -Sy --dbpath`) i porównuje
+  przez `pacman -Qu --dbpath`. Dzięki temu nie trzeba ręcznie robić `-Sy`.
   Klik otwiera listę pakietów w kitty; przy zerze moduł jest ukryty.
 - **Dock:** `config/hypr/scripts/dock.sh` (pozycja, rozmiar ikon, monitor
   przez `-o`); binarka w `~/.local/bin/nwg-dock-hyprland`, dane w
