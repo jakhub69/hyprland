@@ -48,6 +48,7 @@
 
 - **Never add generic `window.background` or `.background` rules to `config/gtk-3.0/gtk.css`.** User CSS has higher priority than wofi/dock app CSS and forces opaque backgrounds, breaking their transparency and blur. Scope Nemo rules to `NemoWindow`/`.nemo-window`.
 - In `gtk-3.0/gtk.css`, `.view` must stay `background-color: transparent`. An opaque `.view` makes Nemo’s drag-selection rectangle opaque and hides the icons inside. Selection styling lives in `.view:selected` and `.rubberband`.
+- Nemo uses `GtkNotebook` for tabs; Adwaita’s default notebook/tab background shows up as grey only when a second tab appears. Keep the scoped `NemoWindow notebook` / `.nemo-window notebook` rules in `gtk-3.0/gtk.css`.
 - Use `gtk-theme-name=Adwaita` + `gtk-application-prefer-dark-theme=1`; `Adwaita-dark` is not available as a theme directory here and can fall back to light.
 - Wofi’s top-level CSS id is **`#window`**, not `window`; `#outer-box`, `#scroll`, and `#inner-box` need transparent backgrounds. Keep it in layer-shell mode (no `normal_window`).
 - nwg-dock draws its background on **`#box`**; `window` must stay transparent for blur to work.
