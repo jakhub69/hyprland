@@ -36,6 +36,8 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
   powiadomienia od 30% w dół
 - podstawowe aplikacje: **Nemo** (+fileroller), **imv**, **Loupe**, **mpv**,
   **GNOME Text Editor** oraz `gvfs`/`udisks2`/`ntfs-3g` do podpinania dysków
+- **Nemo**: bookmarks Obrazy/Pobrane/Wideo/Dokumenty/Muzyka i polski
+  interfejs po instalacji `cinnamon-translations`
 - **fastfetch**: config z logo PNG (kitty graphics), gradientowym tytułem,
   separatorem i paletą „warm stone”; helpery Lua w `helpers.lua`
 - skróty: `SUPER+D` (dock), `SUPER+K` (ściągawka), `SUPER+SHIFT+I` (diagnostyka)
@@ -64,6 +66,8 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
   zamiast być wpisywane w aktywne okno
 - `fastfetch` — instalowany przez oba instalatory; config i logo są w
   `config/fastfetch/`
+- `cinnamon-translations` — opcjonalnie, polskie tłumaczenie Nemo/Cinnamon;
+  bez niego interfejs Nemo zostaje po angielsku
 
 ## Instalacja
 
@@ -100,6 +104,9 @@ Oba instalatory:
 - kopiują konfiguracje i nadają prawa skryptom,
 - kopiują motyw GTK3/GTK4 (`gtk-3.0`, `gtk-4.0`),
 - ustawiają domyślne aplikacje (`scripts/set-defaults.sh`),
+- ustawiają bookmarks Nemo (`scripts/set-bookmarks.sh`: Obrazy, Pobrane,
+  Wideo, Dokumenty, Muzyka),
+- instalują tłumaczenia Nemo/Cinnamon (`cinnamon-translations`),
 - instalują dock (Fedora: gotowa binarka 0.4.11; Arch: pakiet z `extra`),
 - instalują Nemo, imv, Loupe, mpv, GNOME Text Editor, gvfs/udisks2/ntfs-3g,
 - instalują fastfetch i kopiują jego config z logo,
@@ -121,7 +128,7 @@ config/kitty/      kitty.conf
 config/fastfetch/  config.jsonc, helpers.lua, logo.png
 config/fish/       powitanie, prompt, dinosaur.txt
 config/wofi/       launcher i menu (ikony, przezroczystość, blur)
-config/gtk-3.0/    motyw GTK3 „warm stone”
+config/gtk-3.0/    motyw GTK3 „warm stone”, bookmarks Nemo
 config/gtk-4.0/    motyw GTK4/libadwaita
 config/nwg-dock-hyprland/  dock: style.css, pinned, images/
 config/systemd/    drop-in fumon (opóźnienie monitora failed units)
@@ -145,6 +152,12 @@ docs/              zrzuty do README
 - **Motyw GTK/Qt:** `config/gtk-3.0/` i `config/gtk-4.0/` (ciemny Adwaita +
   paleta „warm stone”); Qt dostaje `QT_QPA_PLATFORMTHEME=gtk3` i dziedziczy
   motyw GTK. Wymaga restartu aplikacji po zmianie.
+- **Nemo — kategorie:** `config/gtk-3.0/bookmarks` dodaje Obrazy, Pobrane,
+  Wideo, Dokumenty i Muzykę do panelu Miejsca. `scripts/set-bookmarks.sh`
+  generuje je z katalogów XDG (`xdg-user-dirs`), więc działają też po
+  zmianie nazw folderów. Po zmianie zrestartuj Nemo (`nemo -q; nemo`).
+  Polski interfejs: `cinnamon-translations` + `LANG=pl_PL.UTF-8`
+  (ustawione w `hyprland.lua`).
 - **Blur warstw:** `hl.layer_rule(...)` w `hyprland.lua` dla namespace'ów
   `waybar`, `notifications` (dunst), `wofi` i `nwg-dock`; tła tych warstw
   muszą być półprzezroczyste.

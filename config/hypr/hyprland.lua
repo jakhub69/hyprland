@@ -22,6 +22,10 @@ local browser  = "firefox"
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
+-- Polski interfejs (m.in. Nemo, o ile zainstalowane są tłumaczenia).
+hl.env("LANG", "pl_PL.UTF-8")
+hl.env("LANGUAGE", "pl")
+
 -- Wayland dla popularnych toolkitów
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_QPA_PLATFORMTHEME", "gtk3")

@@ -66,7 +66,7 @@ packages=(
     pavucontrol wf-recorder swappy libnotify
     networkmanager network-manager-applet polkit
     pipewire pipewire-pulse wireplumber libpulse
-    python curl unzip noto-fonts fakeroot
+    python curl unzip noto-fonts fakeroot xdg-user-dirs cinnamon-translations
     hyprshutdown hyprland-guiutils swayosd
 )
 
@@ -121,6 +121,9 @@ chmod +x "$HOME/.config/fish/greeting.py"
 # Domyślne aplikacje: Loupe (obrazy), mpv (wideo), Nemo (foldery),
 # File Roller (archiwa), Text Editor (tekst).
 "$SRC/scripts/set-defaults.sh" || warn "Nie udało się ustawić domyślnych aplikacji."
+
+# Skróty Nemo (Obrazy, Pobrane, Wideo, Dokumenty, Muzyka).
+"$SRC/scripts/set-bookmarks.sh" || warn "Nie udało się ustawić bookmarks Nemo."
 
 # Domyślne przypięte aplikacje w docku — tylko gdy nie ma własnej listy
 if [[ ! -f "$HOME/.cache/nwg-dock-pinned" ]]; then

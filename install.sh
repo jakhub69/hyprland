@@ -64,7 +64,7 @@ sudo dnf install -y \
     waybar kitty fish playerctl fastfetch \
     nemo nemo-fileroller imv loupe mpv gnome-text-editor \
     gvfs gvfs-mtp gvfs-smb udisks2 ntfs-3g \
-    grim slurp wl-clipboard cliphist wofi jq dunst ddcutil swappy curl unzip \
+    grim slurp wl-clipboard cliphist wofi jq dunst ddcutil swappy curl unzip xdg-user-dirs \
     tesseract tesseract-langpack-pol tesseract-langpack-eng wtype \
     pavucontrol wf-recorder swayosd libnotify \
     xdg-desktop-portal xdg-desktop-portal-gtk \
@@ -78,6 +78,10 @@ fi
 # headsetcontrol: bateria bezprzewodowego headsetu w Waybar
 sudo dnf install -y headsetcontrol \
     || warn "Nie udało się zainstalować headsetcontrol — moduł baterii headsetu pominięty"
+
+# Polskie tłumaczenia Nemo/Cinnamon (opcjonalne)
+sudo dnf install -y cinnamon-translations \
+    || warn "Brak tłumaczeń Cinnamon/Nemo — interfejs Nemo może zostać po angielsku"
 
 # ------------------------------------------------------------
 info "3/6  Instaluję czcionkę JetBrainsMono Nerd Font"
@@ -111,6 +115,9 @@ chmod +x "$HOME/.config/fish/greeting.py"
 # Domyślne aplikacje: Loupe (obrazy), mpv (wideo), Nemo (foldery),
 # File Roller (archiwa), Text Editor (tekst).
 "$SRC/scripts/set-defaults.sh" || warn "Nie udało się ustawić domyślnych aplikacji."
+
+# Skróty Nemo (Obrazy, Pobrane, Wideo, Dokumenty, Muzyka).
+"$SRC/scripts/set-bookmarks.sh" || warn "Nie udało się ustawić bookmarks Nemo."
 
 # Domyślne przypięte aplikacje w docku — tylko gdy nie ma własnej listy
 if [[ ! -f "$HOME/.cache/nwg-dock-pinned" ]]; then
