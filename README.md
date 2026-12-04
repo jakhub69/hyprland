@@ -123,7 +123,7 @@ managerze.
 ```
 config/hypr/       hyprland.lua, hyprpaper, hyprlock, hypridle,
                    hyprsunset, scripts/
-config/waybar/     config.jsonc, style.css, scripts/ (updates, headset, weather, window)
+config/waybar/     config.jsonc, style.css, scripts/ (updates, headset, weather)
 config/kitty/      kitty.conf
 config/fastfetch/  config.jsonc, helpers.lua, logo.png
 config/fish/       powitanie, prompt, dinosaur.txt
@@ -221,9 +221,9 @@ docs/              zrzuty do README
 - **OSD / audio:** SwayOSD, `pavucontrol`.
 - **Zrzuty / nagrywanie:** `config/hypr/scripts/screenshot.sh`, `record.sh`
   i `scripts/install-hyprscreenshot.sh`.
-- **Nazwa okna w Waybar:** `config/waybar/scripts/window.sh` (`custom/window`)
-  pokazuje tytuł okna z focusem na monitorze, na którym jest pasek
-  (`WAYBAR_OUTPUT_NAME`); gdy monitor jest pusty, wyświetla `~`.
+- **Nazwa okna w Waybar:** wbudowany `hyprland/window` z
+  `separate-outputs: true` pokazuje tytuł okna z focusem na monitorze,
+  na którym jest pasek; gdy monitor jest pusty, wyświetla `~`.
 - **Fastfetch:** `config/fastfetch/config.jsonc` + `helpers.lua`; logo
   podmieniasz w `~/.config/fastfetch/logo.png`, a config wczytuje je przez
   kitty graphics (`type = "kitty"`). Gradienty i linie rysuje `helpers.lua`.
