@@ -5,7 +5,7 @@ autohide dock, blur i przezroczystość, tapety z rotacją, OSD, menu zasilania,
 zrzuty ekranu, nagrywanie i ściągawka skrótów. Instalatory dla **Fedory**
 i **Archa**.
 
-![Podgląd](docs/preview.png)
+![Podgląd](docs/desktop.png)
 
 Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/power-menu.png) · [powitanie](docs/greeting.png)
 
