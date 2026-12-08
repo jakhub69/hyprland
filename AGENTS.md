@@ -61,12 +61,13 @@
 
 ### hyprscreenshot
 
-- `scripts/install-hyprscreenshot.sh` builds hyprtoolkit master into `~/.local/lib64` and forces `CMAKE_INSTALL_LIBDIR=lib64` + RPATH. System hyprtoolkit 0.7.0 lacks `Screencopy` and segfaults; do not remove the lib64/RPATH workaround. The keybind prefers `~/.local/bin/hyprscreenshot`, then `PATH`.
+- `scripts/install-hyprscreenshot.sh` builds hyprtoolkit master into `~/.local/lib64` and forces `CMAKE_INSTALL_LIBDIR=lib64` + RPATH. System hyprtoolkit 0.7.0 lacks `Screencopy` and segfaults; do not remove the lib64/RPATH workaround.
+- `SUPER+SHIFT+S` runs `~/.config/hypr/scripts/screenshot.sh hypr`, which prefers `~/.local/bin/hyprscreenshot`, then `PATH`, and passes `--ocr "$OCR_LANG"` (default `pol+eng`, filtered against `tesseract --list-langs`). Keep the fallback to `region-edit`/swappy for a missing/failing binary; hyprscreenshot exits 0 on cancel, so the fallback must not fire on Esc.
 
 ## Entry points
 
 - `config/hypr/hyprland.lua` — env, monitors, appearance, rules, keybinds, autostart.
-- `config/hypr/scripts/` — command palette (`launcher.sh`), clipboard z podglądem, nagrywanie (`record.sh`), OCR (`screenshot.sh ocr`), kalendarz i centrum powiadomień.
+- `config/hypr/scripts/` — command palette (`launcher.sh`), clipboard z podglądem, nagrywanie (`record.sh`), OCR (`screenshot.sh ocr` / `screenshot.sh hypr`), kalendarz i centrum powiadomień.
 - `config/waybar/{config.jsonc,style.css,scripts/}` — bar modules; `hyprland/window` (per output), `custom/updates`, `custom/date`, `custom/headset`, `custom/weather`, `custom/recording`.
 - `config/wofi/`, `config/nwg-dock-hyprland/`, `config/dunst/`, `config/gtk-3.0/`, `config/gtk-4.0/` — UI/theme.
 - `config/fish/{config.fish,functions/}` — prompt + theme env; `config/kitty/`.

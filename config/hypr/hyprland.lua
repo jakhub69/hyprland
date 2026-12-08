@@ -418,8 +418,9 @@ hl.bind("Print",         hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh o
 hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh monitor"))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh region"))
 hl.bind("ALT + Print",   hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh window"))
--- SUPER+SHIFT+S: hyprscreenshot (zaznaczanie/adnotacje); fallback na swappy
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hs=\"$HOME/.local/bin/hyprscreenshot\"; [ -x \"$hs\" ] || hs=\"$(command -v hyprscreenshot)\"; [ -n \"$hs\" ] && exec \"$hs\" -n -o \"$HOME/Pictures/Screenshots\"; exec ~/.config/hypr/scripts/screenshot.sh region-edit"))
+-- SUPER+SHIFT+S: hyprscreenshot (zaznaczanie/adnotacje + OCR tekstu w zaznaczeniu).
+-- Języki OCR: OCR_LANG (domyślnie pol+eng). Fallback przy braku binarki albo jej błędzie: swappy.
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh hypr"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh window-edit"))
 
 -- gesty (dotykowe ekrany / touchpad)

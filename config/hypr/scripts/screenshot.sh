@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Zrzuty ekranu: output | monitor | region | window | region-edit | window-edit | ocr
+# Zrzuty ekranu: output | monitor | region | window | region-edit | window-edit | ocr | hypr
 # Zapis do ~/Pictures/Screenshots, kopiowanie do schowka, dźwięk i powiadomienie.
 # Tryby *-edit otwierają dodatkowo swappy (podgląd + adnotacje).
 # Tryb ocr rozpoznaje tekst z zaznaczonego obszaru i kopiuje go do schowka.
+# Tryb hypr uruchamia hyprscreenshot (adnotacje + OCR tekstu w zaznaczeniu),
+# a gdy binarka jest niedostępna albo zawiedzie — wraca do region-edit/swappy.
 set -euo pipefail
 
 mode="${1:-region}"
@@ -38,6 +40,56 @@ shot_window() {
     grim -g "$geometry" "$file"
 }
 
+# Lista języków OCR z OCR_LANG (domyślnie pol+eng), ograniczona do tych,
+# które faktycznie ma tesseract. Pusty wynik = OCR niedostępne.
+ocr_languages() {
+    command -v tesseract >/dev/null 2>&1 || return 1
+
+    local want="${OCR_LANG:-pol+eng}" available lang
+    local -a wanted keep=()
+
+    available="$(tesseract --list-langs 2>/dev/null || true)"
+    IFS='+' read -r -a wanted <<< "$want"
+
+    for lang in "${wanted[@]}"; do
+        [[ -n "$lang" ]] || continue
+        if grep -qx -- "$lang" <<< "$available"; then
+            keep+=("$lang")
+        fi
+    done
+
+    if (( ${#keep[@]} == 0 )); then
+        grep -qx -- eng <<< "$available" || return 1
+        keep=(eng)
+    fi
+
+    (IFS='+'; printf '%s' "${keep[*]}")
+}
+
+# hyprscreenshot: zaznaczanie, adnotacje i podgląd OCR tekstu w zaznaczeniu.
+# OCR włącza się przez --ocr LANG; bez tesseract binarka działa bez OCR.
+shot_hypr() {
+    local hs
+    hs="$HOME/.local/bin/hyprscreenshot"
+    if [[ ! -x "$hs" ]]; then
+        hs="$(command -v hyprscreenshot 2>/dev/null || true)"
+    fi
+    [[ -n "${hs:-}" ]] || return 1
+
+    local -a args=(-n -o "$HOME/Pictures/Screenshots")
+    local langs
+
+    if langs="$(ocr_languages)" && [[ -n "$langs" ]]; then
+        args+=(--ocr "$langs")
+    else
+        notify-send -a "Screenshot" "OCR wyłączone" \
+            "Brak tesseract lub danych językowych — hyprscreenshot działa bez OCR." \
+            >/dev/null 2>&1 || true
+    fi
+
+    "$hs" "${args[@]}"
+}
+
 shot_ocr() {
     command -v tesseract >/dev/null 2>&1 || {
         notify-send -a "Screenshot" "Brak tesseract" \
@@ -54,10 +106,8 @@ shot_ocr() {
         return 1
     fi
 
-    langs="${OCR_LANG:-pol+eng}"
-    if ! tesseract --list-langs 2>/dev/null | grep -qx "pol"; then
-        langs="eng"
-    fi
+    langs="$(ocr_languages || true)"
+    [[ -n "$langs" ]] || langs="eng"
 
     text="$(tesseract "$tmp" stdout -l "$langs" 2>/dev/null || true)"
     rm -f "$tmp"
@@ -80,8 +130,16 @@ case "$mode" in
     region-edit) shot_region ;;
     window-edit) shot_window ;;
     ocr|region-ocr) shot_ocr; exit 0 ;;
+    hypr)
+        if shot_hypr; then
+            exit 0
+        fi
+        # Binarka nieobecna albo zawiodła (np. segfault) — stary przepływ swappy.
+        mode="region-edit"
+        shot_region || exit 0
+        ;;
     *)
-        echo "użycie: $0 {output|monitor|region|window|region-edit|window-edit|ocr}" >&2
+        echo "użycie: $0 {output|monitor|region|window|region-edit|window-edit|ocr|hypr}" >&2
         exit 1
         ;;
 esac || exit 0

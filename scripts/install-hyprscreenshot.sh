@@ -15,6 +15,11 @@
 #    ~/.local/share/applications/hyprscreenshot.desktop
 #    ~/.local/lib64/libhyprtoolkit.so.7 (nowszy, lokalny)
 #
+#  OCR (--ocr) jest opcjonalny: wymaga tesseract + danych językowych
+#  w czasie działania (libtesseract jest ładowany przez dlopen; bez
+#  biblioteki używana jest binarka tesseract). Skrypt tylko ostrzega,
+#  gdy tesseract nie jest zainstalowany.
+#
 #  Uruchom jako zwykły użytkownik:
 #      ./scripts/install-hyprscreenshot.sh
 # ============================================================
@@ -141,6 +146,14 @@ cmake --build "$HS_BUILD" -j"$(nproc)"
 
 info "Instaluję do ~/.local"
 cmake --install "$HS_BUILD"
+
+if command -v tesseract >/dev/null 2>&1; then
+    info "OCR: tesseract $(tesseract --version 2>/dev/null | head -1) — --ocr dostępne"
+else
+    warn "Brak tesseract — hyprscreenshot zadziała, ale bez --ocr."
+    warn "Arch: pacman -S tesseract tesseract-data-pol tesseract-data-eng"
+    warn "Fedora: dnf install tesseract tesseract-langpack-pol tesseract-langpack-eng"
+fi
 
 info "Gotowe: $PREFIX/bin/hyprscreenshot"
 "$PREFIX/bin/hyprscreenshot" --help | head -20

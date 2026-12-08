@@ -75,7 +75,7 @@ page() {
     k "SUPER + N"               "filtr nocny (hyprsunset)"
 
     h "EKRAN I NAGRYWANIE"
-    k "SUPER + SHIFT + S"       "zrzut obszaru — hyprscreenshot (adnotacje)"
+    k "SUPER + SHIFT + S"       "zrzut obszaru — hyprscreenshot (adnotacje + OCR tekstu)"
     k "SUPER + SHIFT + W"       "zrzut okna + swappy"
     k "Print"                   "cały ekran (szybko)"
     k "SUPER + Print"           "aktywny monitor (szybko)"

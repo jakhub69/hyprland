@@ -30,7 +30,8 @@ Więcej: [ściągawka skrótów](docs/keybinds.png) · [menu zasilania](docs/pow
 - zrzuty ekranu (grim + swappy), OCR zaznaczonego obszaru (tesseract)
   i nagrywanie (wf-recorder) z wyborem monitora/regionu oraz audio
 - **hyprscreenshot** pod `SUPER+SHIFT+S`: zaznaczanie obszaru, adnotacje,
-  kopiuj/zapisz (hyprtoolkit)
+  kopiuj/zapisz (hyprtoolkit) i **OCR tekstu w zaznaczeniu** (`--ocr`,
+  kopiowanie rozpoznanego tekstu)
 - **bateria headsetu** w Waybar (`headsetcontrol`): ikona słuchawek + podpis
   `SŁUCH` + procent, stany ładowanie / naładowana / rozładowywanie,
   powiadomienia od 30% w dół
@@ -311,7 +312,7 @@ docs/              zrzuty do README
 | `XF86AudioPlay/Next/Prev` | odtwarzacz |
 | `XF86MonBrightness↑ / ↓` | jasność (DDC/CI) |
 | `SUPER + SHIFT + = / -` | jasność (DDC/CI) |
-| `SUPER + SHIFT + S` | zrzut obszaru — hyprscreenshot (adnotacje) |
+| `SUPER + SHIFT + S` | zrzut obszaru — hyprscreenshot (adnotacje + OCR tekstu) |
 | `SUPER + SHIFT + W` | zrzut okna + swappy |
 | `Print` | cały ekran |
 | `SUPER + Print` | aktywny monitor |
@@ -331,9 +332,15 @@ docs/              zrzuty do README
 `SUPER+SHIFT+S` uruchamia
 [hyprscreenshot](https://github.com/hyprwm/hyprscreenshot) — samodzielną
 aplikację na hyprtoolkit (to **nie** plugin Hyprlanda). Pozwala zaznaczyć
-obszar, dodać adnotacje i wybrać Copy / Save / Copy and save.
+obszar, dodać adnotacje, wybrać Copy / Save / Copy and save oraz
+**skopiować tekst** rozpoznany w zaznaczeniu (przycisk kopiowania w ramce OCR).
 
-- Zapis: `~/Pictures/Screenshots` (bind przekazuje `-o`).
+- Zapis: `~/Pictures/Screenshots` (skrypt przekazuje `-o`).
+- OCR: skrypt dodaje `--ocr "$OCR_LANG"` (domyślnie `pol+eng`, jak
+  `screenshot.sh ocr`). Wymaga `tesseract` + danych językowych; bez nich
+  hyprscreenshot działa normalnie, tylko bez OCR. Dostępne języki są
+  filtrowane po `tesseract --list-langs`, żeby `--ocr` nie wywalił startu.
+  Kopiowanie tekstu używa `wl-copy`, więc potrzebny jest `wl-clipboard`.
 - Budowa/aktualizacja: `./scripts/install-hyprscreenshot.sh`.
 - Wymaga hyprtoolkit z obsługą screencopy. Wersja 0.7.0 z COPR jej nie ma,
   więc skrypt buduje **hyprtoolkit master** i hyprscreenshot do `~/.local`.
@@ -341,8 +348,9 @@ obszar, dodać adnotacje i wybrać Copy / Save / Copy and save.
   uruchomieniu (bez pinowania); cache jest kluczowany hashem commita.
   Systemowy hyprtoolkit zostaje nietknięty.
 - Zależności buildu instaluje skrypt (Fedora/Arch).
-- Fallback: bez `hyprscreenshot` klawisz uruchamia stary
-  `screenshot.sh region-edit` (swappy).
+- Fallback: gdy binarki brak albo zakończy się błędem (np. segfault),
+  klawisz uruchamia stary `screenshot.sh region-edit` (swappy).
+  Anulowanie hyprscreenshot (Esc) nie uruchamia fallbacku.
 
 ## Bateria headsetu
 
