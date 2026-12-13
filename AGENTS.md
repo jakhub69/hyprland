@@ -61,7 +61,7 @@
 
 ### hyprscreenshot
 
-- `scripts/install-hyprscreenshot.sh` builds hyprtoolkit master into `~/.local/lib64` and forces `CMAKE_INSTALL_LIBDIR=lib64` + RPATH. System hyprtoolkit 0.7.0 lacks `Screencopy` and segfaults; do not remove the lib64/RPATH workaround.
+- `scripts/install-hyprscreenshot.sh` builds against the system hyprtoolkit when it is >= 0.8.0 and has `Screencopy.hpp` (Arch does). Older systems fall back to building hyprtoolkit master into `~/.local/lib64` with forced `CMAKE_INSTALL_LIBDIR=lib64` + RPATH; keep that fallback. A hyprtoolkit/hyprgraphics soname bump (0.8.0 → `libhyprtoolkit.so.8`, `libhyprgraphics.so.7`) breaks an older local build with `libhyprgraphics.so.6: not found`; rerun the script then.
 - `SUPER+SHIFT+S` runs `~/.config/hypr/scripts/screenshot.sh hypr`, which prefers `~/.local/bin/hyprscreenshot`, then `PATH`, and passes `--ocr "$OCR_LANG"` (default `pol+eng`, filtered against `tesseract --list-langs`). Keep the fallback to `region-edit`/swappy for a missing/failing binary; hyprscreenshot exits 0 on cancel, so the fallback must not fire on Esc.
 
 ## Entry points

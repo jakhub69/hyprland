@@ -342,11 +342,13 @@ obszar, dodać adnotacje, wybrać Copy / Save / Copy and save oraz
   filtrowane po `tesseract --list-langs`, żeby `--ocr` nie wywalił startu.
   Kopiowanie tekstu używa `wl-copy`, więc potrzebny jest `wl-clipboard`.
 - Budowa/aktualizacja: `./scripts/install-hyprscreenshot.sh`.
-- Wymaga hyprtoolkit z obsługą screencopy. Wersja 0.7.0 z COPR jej nie ma,
-  więc skrypt buduje **hyprtoolkit master** i hyprscreenshot do `~/.local`.
-- Skrypt pobiera **najnowszy commit `main`** obu repozytoriów przy każdym
-  uruchomieniu (bez pinowania); cache jest kluczowany hashem commita.
-  Systemowy hyprtoolkit zostaje nietknięty.
+- Wymaga hyprtoolkit z obsługą screencopy. Od **0.8.0** systemowy pakiet
+  (Arch) ma `Screencopy.hpp`, więc skrypt buduje tylko hyprscreenshot
+  przeciwko systemowi — bez lokalnej biblioteki i bez RPATH. Na starszych
+  systemach (np. Fedora COPR 0.7.0) fallback buduje **hyprtoolkit master**
+  do `~/.local` (lib64 + RPATH), nie ruszając systemowego.
+- Skrypt pobiera **najnowszy commit `main`** hyprscreenshot (a w fallbacku
+  także hyprtoolkit) bez pinowania; cache jest kluczowany hashem commita.
 - Zależności buildu instaluje skrypt (Fedora/Arch).
 - Fallback: gdy binarki brak albo zakończy się błędem (np. segfault),
   klawisz uruchamia stary `screenshot.sh region-edit` (swappy).
@@ -438,10 +440,13 @@ hyprctl monitors         # stan monitorów
   `config/systemd/user/fumon.service.d/10-delay.conf` opóźnia sprawdzenie
   o 8 s. `plasma-kactivitymanagerd` to pozostałość po KDE; w Hyprlandzie
   nie jest potrzebny i jest czyszczony przy starcie.
-- `hyprscreenshot` segfaultuje na Archu: binarka musi ładować lokalny
-  `~/.local/lib64/libhyprtoolkit.so.7` (systemowy 0.7.0 nie ma
-  `Screencopy`). Przeinstaluj `./scripts/install-hyprscreenshot.sh`;
-  sprawdź `ldd ~/.local/bin/hyprscreenshot | grep hyprtoolkit`.
+- `hyprscreenshot` nie startuje po `pacman -Syu` z błędem typu
+  `libhyprgraphics.so.6: cannot open shared object file`: stara binarka
+  była zlinkowana z hyprtoolkit/hyprgraphics 0.7.x, a system podbił
+  soname (hyprtoolkit `.so.8`, hyprgraphics `.so.7`). Przeinstaluj
+  `./scripts/install-hyprscreenshot.sh` — od hyprtoolkit 0.8.0 skrypt
+  buduje już wprost przeciwko systemowi (bez RPATH do `~/.local/lib64`).
+  Sprawdź: `ldd ~/.local/bin/hyprscreenshot | grep -i 'not found'`.
 - „Krzaczki” (□) w nickach/tekstach CJK w Steam: Arch nie ma czcionek
   CJK domyślnie. Doinstaluj `noto-fonts-cjk` (albo `wqy-zenhei`, jeśli
   chodzi tylko o chiński) i zrestartuj Steam — wtedy fontconfig w
